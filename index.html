@@ -58,7 +58,21 @@ li small{color:var(--soft);font-size:14px}
 .rsvp{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .rsvp a{flex:1 1 120px;text-align:center;min-height:44px;padding:10px;border-radius:12px;text-decoration:none;font-weight:700;font-size:15px}
 .yes{background:#1f7a4d;color:#fff}.no{background:light-dark(#efe6d3,#21465a);color:var(--ink)}
-li.on{flex-wrap:wrap}
+li{padding:0;border-top:1px solid var(--line)}
+.row{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;padding:14px 6px;cursor:pointer;min-height:56px}
+.row:hover,.row:focus-visible{background:light-dark(#f6eedb,#173a4e);border-radius:10px}
+.row span{flex:1}.row b{display:block;font-size:18px;line-height:1.35}.row small{color:var(--soft);font-size:14px}
+.row i{font-style:normal;font-size:26px;color:var(--gold);flex:none}
+.sel{text-align:center;padding:8px 0 4px}
+.sel .hi{margin:6px 0 0;color:var(--soft);font-size:16px}
+.sel .nm{display:block;font-size:24px;line-height:1.3;margin:2px 0}
+.sel small{color:var(--soft)}
+.big{margin:16px auto 10px;max-width:260px;background:#0f2a3a;color:#fff;border-radius:20px;padding:14px 10px 12px;border-bottom:6px solid var(--gold)}
+.big span{display:block;color:#e9d9b0;font-size:15px}
+.big strong{display:block;font-size:72px;line-height:1;font-weight:800}
+.big strong.w{font-size:26px;line-height:1.4;padding:10px 0}
+.back{all:unset;cursor:pointer;color:var(--soft);text-decoration:underline;margin-top:14px;display:inline-block;padding:10px;min-height:24px}
+.sel .rsvp{margin-top:14px}
 .help{margin-top:16px;text-align:center}
 .help a{color:var(--ink);border-color:var(--line)}
 footer{text-align:center;color:#a9b7bd;font-size:14px;padding:18px 16px 30px}
@@ -103,6 +117,7 @@ footer{text-align:center;color:#a9b7bd;font-size:14px;padding:18px 16px 30px}
 <h2>اعرف ترابيزتك</h2>
 <label for="q">اكتب اسمك (أو جزء منه)</label>
 <input id="q" type="search" autocomplete="off" placeholder="مثلاً: محمد حنفي" enterkeyhint="search">
+<div id="sel" class="sel" hidden></div>
 <p id="msg">ابدأ اكتب اسمك وهيظهرلك رقم ترابيزتك.</p>
 <ul id="res"></ul>
 </div>
@@ -118,19 +133,27 @@ const strip=s=>s.replace(/^(م|ا|أ)\s+/,'');
 const W=D.map(r=>nz(strip(r[0])));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const q=document.getElementById('q'),res=document.getElementById('res'),msg=document.getElementById('msg');
+const sel=document.getElementById('sel');
+function card(i){const r=D[i],t=r[1],num=/^\d+$/.test(t);
+  const first=strip(r[0]).split(' ')[0];
+  sel.innerHTML='<p class="hi">أهلاً يا '+esc(first)+'</p><b class="nm">'+esc(r[0])+'</b>'+(r[2]?'<small>'+esc(r[2])+'</small>':'')+
+   '<div class="big">'+(num?'<span>ترابيزتك رقم</span><strong>'+esc(t)+'</strong>':'<span>ترابيزتك</span><strong class="w">'+(t?esc(t):'هتتحدد قريب')+'</strong>')+'</div>'+
+   (RS?rsvp(r):'')+'<button type="button" class="back" id="back">مش أنا؟ ارجع للبحث</button>';
+  sel.hidden=false;res.innerHTML='';msg.textContent='';
+  document.getElementById('back').onclick=()=>{sel.hidden=true;q.focus();run()};
+  sel.scrollIntoView({behavior:'smooth',block:'start'});}
 function run(){
+  sel.hidden=true;
   const v=nz(strip(q.value));
   if(v.length<2){res.innerHTML='';msg.textContent='ابدأ اكتب اسمك وهيظهرلك رقم ترابيزتك.';return}
   const parts=v.split(' ').filter(Boolean),flat=v.replace(/\s/g,'');
-  const hits=D.filter((r,i)=>parts.every(p=>W[i].includes(p))||W[i].replace(/\s/g,'').includes(flat));
-  const sc=r=>{const w=nz(strip(r[0]));return w===v?0:w.startsWith(v)?1:w.includes(v)?2:3};
-  hits.sort((a,b)=>sc(a)-sc(b));
-  msg.textContent=!hits.length?'مش لاقيين الاسم ده. جرّب تكتب اسمك الأول بس، أو اسأل الاستقبال.':hits.length>15?'فيه أسامي كتير، كمّل اسمك عشان تقرّب.':'';
-  const top1=hits.length>0;
-  res.innerHTML=hits.slice(0,15).map(r=>{const t=r[1],num=/^\d+$/.test(t);
-    const one=top1&&hits.length<=3;
-    return '<li><div><b>'+esc(r[0])+'</b>'+(r[2]?'<small>'+esc(r[2])+'</small>':'')+'</div><div class="t'+(num?'':' w')+'">'+(num?'<span>ترابيزة</span><strong>'+esc(t)+'</strong>':'<strong>'+(t?esc(t):'هتتحدد قريب')+'</strong>')+'</div>'+(RS&&one?rsvp(r):'')+'</li>'}).join('');
+  const idx=[];D.forEach((r,i)=>{if(parts.every(p=>W[i].includes(p))||W[i].replace(/\s/g,'').includes(flat))idx.push(i)});
+  const sc=i=>{const w=W[i];return w===v?0:w.startsWith(v)?1:w.includes(v)?2:3};
+  idx.sort((a,b)=>sc(a)-sc(b)||W[a].localeCompare(W[b],'ar'));
+  msg.textContent=!idx.length?'مش لاقيين الاسم ده. جرّب تكتب اسمك الأول بس، أو اسأل الاستقبال.':'لقيت '+idx.length+' اسم. دوس على اسمك'+(idx.length>30?'، أو كمّل كتابة اسمك عشان تقرّب':'');
+  res.innerHTML=idx.slice(0,30).map(i=>{const r=D[i];return '<li><button type="button" class="row" data-i="'+i+'"><span><b>'+esc(r[0])+'</b>'+(r[2]?'<small>'+esc(r[2])+'</small>':'')+'</span><i aria-hidden="true">‹</i></button></li>'}).join('');
 }
+res.addEventListener('click',e=>{const b=e.target.closest('.row');if(b)card(+b.dataset.i)});
 q.addEventListener('input',run);
 const RS=CFG.rsvp;
 function wa(n,txt){return 'https://wa.me/'+encodeURIComponent(n)+'?text='+encodeURIComponent(txt)}
