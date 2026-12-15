@@ -94,7 +94,7 @@ footer{text-align:center;color:#a9b7bd;font-size:14px;padding:18px 16px 30px}
 <div class="acts">
 <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Grand%20Orchid%D8%8C%20%D8%AE%D8%B7%2010%D8%8C%20%D8%A7%D9%84%D8%B9%D8%A8%D9%88%D8%B1%D8%8C%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9%206361170" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>قاعة Grand Orchid – العبور</a>
 <a class="btn" id="gcal" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>ضيفها لتقويم جوجل</a>
-<a class="btn" id="ics" href="#" download="iftar-2027.ics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M12 13v5M9.5 15.5h5"/></svg>تقويم الآيفون</a>
+<a class="btn" id="ics" href="invite.ics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M12 13v5M9.5 15.5h5"/></svg>تقويم الآيفون</a>
 </div>
 </div>
 </section>
@@ -149,8 +149,6 @@ tick();setInterval(tick,30000);
 const f=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
 const title='عزومة إفطار رمضان 2027',det='حفل الإفطار السنوي – '+CFG.cos+'. اعرف ترابيزتك: '+location.href.split('#')[0];
 document.getElementById('gcal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(title)+'&dates='+f(start)+'/'+f(end)+'&details='+encodeURIComponent(det)+(CFG.place?'&location='+encodeURIComponent(CFG.place):'');
-const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//iftar2027//AR','BEGIN:VEVENT','UID:iftar2027-'+f(start)+'@invite','DTSTAMP:'+f(new Date()),'DTSTART:'+f(start),'DTEND:'+f(end),'SUMMARY:'+title,'DESCRIPTION:'+det.replace(/,/g,'\\,'),(CFG.place?'LOCATION:'+CFG.place.replace(/,/g,'\\,'):''),'BEGIN:VALARM','TRIGGER:-PT3H','ACTION:DISPLAY','DESCRIPTION:'+title,'END:VALARM','END:VEVENT','END:VCALENDAR'].filter(Boolean).join('\r\n');
-document.getElementById('ics').href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);
 }
 </script>
 </body>

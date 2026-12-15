@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//iftar2027//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:iftar2027@mhmdbello26-svg.github.io
+DTSTAMP:20261215T115410Z
+DTSTART:20270218T152000Z
+DTEND:20270218T183000Z
+SUMMARY:عزومة إفطار رمضان 2027
+DESCRIPTION:حفل الإفطار السنوي – ARAM · DAR · EL-HAMD · Metal Fabrication. اعرف ترابيزتك: https://mhmdbello26-svg.github.io/iftar2027/
+URL:https://mhmdbello26-svg.github.io/iftar2027/
+LOCATION:قاعة Grand Orchid، خط 10، العبور، القاهرة
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:عزومة الإفطار النهارده
+END:VALARM
+END:VEVENT
+END:VCALENDAR
