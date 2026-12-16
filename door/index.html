@@ -83,7 +83,9 @@ const isNum=t=>/^\d+$/.test(t);
 let PIN='',ARR=new Map(),RS=new Map(),Q=[],online=false;
 const ls={get:(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 /* ---------- gate ---------- */
-async function api(params){const u=API+'?'+new URLSearchParams(Object.assign({pin:PIN},params));const r=await fetch(u);return r.json()}
+function jsonp(u){return new Promise((res,rej)=>{const cb='cb'+Date.now()+Math.floor(Math.random()*1e6),s=document.createElement('script');const t=setTimeout(()=>{fin();rej('timeout')},15000);function fin(){clearTimeout(t);try{delete window[cb]}catch(e){window[cb]=undefined}s.remove()}window[cb]=j=>{fin();res(j)};s.onerror=()=>{fin();rej('err')};s.src=u+'&cb='+cb;document.head.appendChild(s)})}
+async function call(u){try{return await jsonp(u)}catch(e){return await (await fetch(u)).json()}}
+async function api(params){return call(API+'?'+new URLSearchParams(Object.assign({pin:PIN},params)))}
 async function enter(p){PIN=p;
   if(!API){start();return}
   try{const j=await api({a:'state'});if(!j.ok&&j.error==='pin'){$('gerr').textContent='الرقم السري غلط';PIN='';return}
