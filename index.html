@@ -76,6 +76,7 @@ main{position:relative;z-index:1}
 .jump{all:unset;box-sizing:border-box;position:fixed;z-index:40;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:12px 22px;border-radius:40px;cursor:pointer;font-weight:800;font-size:17px;color:#10222c;background:linear-gradient(180deg,var(--gold2),var(--gold));box-shadow:0 10px 30px #000a,0 0 0 3px #e2b04a55;transition:opacity .3s,transform .3s}
 .jump svg{width:22px;height:22px;animation:bob 1.2s infinite}
 @keyframes bob{0%,100%{transform:translateY(-2px)}50%{transform:translateY(4px)}}
+.jump.hid{display:none}
 .jump.off{opacity:0;pointer-events:none;transform:translate(-50%,20px)}
 .jump:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.down i,.jump svg{animation:none}}
@@ -211,7 +212,7 @@ footer{color:var(--soft);font-size:14px;padding:14px 0 0}
 <footer>لو مش لاقي اسمك، اسأل فريق الاستقبال على الباب. كل سنة وانتم طيبين.</footer>
 </section>
 </main>
-<button type="button" class="jump" id="jump"><span>اعرف ترابيزتك</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+<button type="button" class="jump hid" id="jump"><span>اعرف ترابيزتك</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
 
 <script>
 {
@@ -227,8 +228,8 @@ for(let i=0;i<22;i++){h+='<i class="dust" style="left:'+(Math.random()*100).toFi
 sky.insertAdjacentHTML('beforeend',h);
 /* envelope */
 const env=$('env');let seen=false;try{seen=sessionStorage.getItem('env')==='1'}catch(e){}
-function openEnv(){env.classList.add('open');try{sessionStorage.setItem('env','1')}catch(e){}}
-if(seen||RM)env.classList.add('open');
+function openEnv(){env.classList.add('open');setTimeout(()=>$('jump').classList.remove('hid'),RM?0:1400);try{sessionStorage.setItem('env','1')}catch(e){}}
+if(seen||RM){env.classList.add('open');$('jump').classList.remove('hid')}
 env.addEventListener('click',openEnv);env.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openEnv()}});
 /* search */
 const nz=s=>String(s).replace(/[ً-ْـ]/g,'').replace(/[أإآا]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/\s+/g,' ').trim();
