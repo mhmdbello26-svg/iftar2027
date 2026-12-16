@@ -85,6 +85,8 @@ const ls={get:(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.
 /* ---------- gate ---------- */
 function jsonp(u){return new Promise((res,rej)=>{const cb='cb'+Date.now()+Math.floor(Math.random()*1e6),s=document.createElement('script');const t=setTimeout(()=>{fin();rej('timeout')},8000);function fin(){clearTimeout(t);try{delete window[cb]}catch(e){window[cb]=undefined}s.remove()}window[cb]=j=>{fin();res(j)};s.onerror=()=>{fin();rej('err')};s.src=u+'&cb='+cb;document.head.appendChild(s)})}
 async function call(u){try{return await (await fetch(u,{cache:'no-store',credentials:'omit'})).json()}catch(e){return await jsonp(u)}}
+function beacon(u){return new Promise(res=>{const i=new Image();let d=0;const f=()=>{if(!d){d=1;res()}};i.onload=f;i.onerror=f;setTimeout(f,12000);i.src=u+'&_='+Date.now()})}
+async function send(u){try{await fetch(u,{mode:'no-cors',cache:'no-store',credentials:'omit'})}catch(e){await beacon(u)}}
 async function api(params){return call(API+'?'+new URLSearchParams(Object.assign({pin:PIN},params)))}
 async function enter(p){PIN=p;
   if(!API){start();return}
@@ -103,7 +105,7 @@ function apply(j){if(!j||!j.ok)return;ARR=new Map(j.arrived.map(a=>[a[0],a]));
 function net(on,txt){online=on;const n=$('net');n.className='net '+(on?'on':'off');n.textContent=txt||(on?'● متصل':'● مفيش نت')}
 let syncing=false;
 async function sync(){if(syncing||!API)return;syncing=true;
-  try{while(Q.length){const o=Q[0];await fetch(API+'?'+new URLSearchParams({pin:PIN,a:o.a,n:o.n,t:o.t||'',c:o.c||'',w:o.w?1:''}),{mode:'no-cors',cache:'no-store',credentials:'omit'});Q.shift();ls.set('q',Q)}
+  try{while(Q.length){const o=Q[0];await send(API+'?'+new URLSearchParams({pin:PIN,a:o.a,n:o.n,t:o.t||'',c:o.c||'',w:o.w?1:''}));Q.shift();ls.set('q',Q)}
     apply(await api({a:'state'}));net(true)}catch(e){net(false,'● مفيش نت – '+(Q.length?Q.length+' مستني يترفع':'شغال من غير نت'))}
   syncing=false}
 const hm=()=>new Date().toTimeString().slice(0,5);
