@@ -237,7 +237,8 @@ async function send(u){try{await fetch(u,{mode:'no-cors',cache:'no-store',creden
 async function sendRsvp(r,s){const box=$('rsvp'),m=$('rmsg');if(!box)return;
   box.querySelectorAll('button').forEach(b=>{b.disabled=true;b.classList.toggle('on',b.dataset.s===s)});m.textContent='بنسجّل ردك...';
   try{const u=API+'?a=rsvp&s='+s+'&n='+encodeURIComponent(r[0])+'&t='+encodeURIComponent(r[1]||'')+'&c='+encodeURIComponent(r[2]||'');
-    await send(u);
+    let j=null;try{j=await call(u)}catch(e){await send(u)}
+    if(j&&!j.ok){m.textContent='في مشكلة في التسجيل: '+(j.error||'');box.querySelectorAll('button').forEach(b=>b.disabled=false);return}
     try{localStorage.setItem('rsvp:'+r[0],s)}catch(e){}
     m.textContent=s==='yes'?'اتسجل إنك جاي. نورتنا ✨':'اتسجل اعتذارك. رمضان كريم';if(s==='yes')burst();
   }catch(e){m.innerHTML='النت فيه مشكلة. جرّب تاني، أو <a target="_blank" rel="noopener" href="'+esc(wa(RS,'السلام عليكم، أنا '+r[0]+(s==='yes'?'، بأكد حضوري لعزومة الإفطار':'، مش هقدر أحضر عزومة الإفطار')))+'">ابعت على واتساب</a>'}
