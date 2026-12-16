@@ -68,7 +68,17 @@ main{position:relative;z-index:1}
 .etxt{position:absolute;bottom:-70px;left:0;right:0;text-align:center;color:var(--gold2);font-weight:700;animation:pulse 1.8s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.4}}
 /* ===== search card ===== */
-.find{padding:max(16px,env(safe-area-inset-top)) 16px 10px}
+.find{padding:6px 16px 10px;scroll-margin-top:12px}
+.down{display:flex;flex-direction:column;align-items:center;gap:0;color:var(--gold2);font-weight:800;font-size:17px;margin:-6px 0 8px;text-shadow:0 2px 8px #000a}
+.down i{width:18px;height:18px;border-right:4px solid var(--gold);border-bottom:4px solid var(--gold);transform:rotate(45deg);margin-top:-6px;animation:dn 1.4s infinite}
+.down i:nth-of-type(2){animation-delay:.2s;opacity:.6}
+@keyframes dn{0%,100%{translate:0 0;opacity:1}50%{translate:0 7px;opacity:.5}}
+.jump{all:unset;box-sizing:border-box;position:fixed;z-index:40;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:12px 22px;border-radius:40px;cursor:pointer;font-weight:800;font-size:17px;color:#10222c;background:linear-gradient(180deg,var(--gold2),var(--gold));box-shadow:0 10px 30px #000a,0 0 0 3px #e2b04a55;transition:opacity .3s,transform .3s}
+.jump svg{width:22px;height:22px;animation:bob 1.2s infinite}
+@keyframes bob{0%,100%{transform:translateY(-2px)}50%{transform:translateY(4px)}}
+.jump.off{opacity:0;pointer-events:none;transform:translate(-50%,20px)}
+.jump:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.down i,.jump svg{animation:none}}
 .box{max-width:560px;margin:0 auto;background:var(--card);color:var(--ink);border-radius:22px;padding:20px;box-shadow:0 20px 50px #000a;position:relative;overflow:hidden}
 .box:before{content:"";position:absolute;inset:0 0 auto;height:7px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cpath d='M40.00,22.00 L45.27,27.28 L52.73,27.27 L52.72,34.73 L58.00,40.00 L52.72,45.27 L52.73,52.73 L45.27,52.72 L40.00,58.00 L34.73,52.72 L27.27,52.73 L27.28,45.27 L22.00,40.00 L27.28,34.73 L27.27,27.27 L34.73,27.28Z M0.00,-18.00 L5.27,-12.72 L12.73,-12.73 L12.72,-5.27 L18.00,0.00 L12.72,5.27 L12.73,12.73 L5.27,12.72 L0.00,18.00 L-5.27,12.72 L-12.73,12.73 L-12.72,5.27 L-18.00,0.00 L-12.72,-5.27 L-12.73,-12.73 L-5.27,-12.72Z M80.00,-18.00 L85.27,-12.72 L92.73,-12.73 L92.72,-5.27 L98.00,0.00 L92.72,5.27 L92.73,12.73 L85.27,12.72 L80.00,18.00 L74.73,12.72 L67.27,12.73 L67.28,5.27 L62.00,0.00 L67.28,-5.27 L67.27,-12.73 L74.73,-12.72Z M0.00,62.00 L5.27,67.28 L12.73,67.27 L12.72,74.73 L18.00,80.00 L12.72,85.27 L12.73,92.73 L5.27,92.72 L0.00,98.00 L-5.27,92.72 L-12.73,92.73 L-12.72,85.27 L-18.00,80.00 L-12.72,74.73 L-12.73,67.27 L-5.27,67.28Z M80.00,62.00 L85.27,67.28 L92.73,67.27 L92.72,74.73 L98.00,80.00 L92.72,85.27 L92.73,92.73 L85.27,92.72 L80.00,98.00 L74.73,92.72 L67.27,92.73 L67.28,85.27 L62.00,80.00 L67.28,74.73 L67.27,67.27 L74.73,67.28Z M40 0V22 M40 58V80 M0 40H22 M58 40H80 M18 18L27 27 M62 18L53 27 M18 62L27 53 M62 62L53 53' fill='none' stroke='%23e2b04a' stroke-opacity='.95' stroke-width='1.4'/%3E%3Ccircle cx='40' cy='40' r='5' fill='none' stroke='%23e2b04a' stroke-opacity='.95' stroke-width='1.4'/%3E%3C/svg%3E") 0 0/28px 28px,linear-gradient(90deg,var(--gold3),var(--gold2),var(--gold3))}
 .box h2{margin:4px 0 2px;font-size:26px;line-height:1.2}
@@ -159,16 +169,7 @@ footer{color:var(--soft);font-size:14px;padding:14px 0 0}
 </div>
 
 <main>
-<section class="find" id="find">
-<div class="box">
-<h2>اعرف ترابيزتك</h2>
-<label for="q">اكتب اسمك (أو جزء منه)</label>
-<input id="q" type="search" autocomplete="off" placeholder="مثلاً: محمد حنفي" enterkeyhint="search">
-<div id="sel" class="sel" hidden></div>
-<p id="msg">ابدأ اكتب اسمك وهيظهرلك رقم ترابيزتك.</p>
-<ul id="res"></ul>
-</div>
-</section>
+
 
 <section class="inv">
 <div class="frame"><div class="inner">
@@ -194,11 +195,23 @@ footer{color:var(--soft);font-size:14px;padding:14px 0 0}
 </div>
 </div></div>
 </section>
+<div class="down" aria-hidden="true"><span>اعرف ترابيزتك تحت</span><i></i><i></i></div>
+<section class="find" id="find">
+<div class="box">
+<h2>اعرف ترابيزتك</h2>
+<label for="q">اكتب اسمك (أو جزء منه)</label>
+<input id="q" type="search" autocomplete="off" placeholder="مثلاً: محمد حنفي" enterkeyhint="search">
+<div id="sel" class="sel" hidden></div>
+<p id="msg">ابدأ اكتب اسمك وهيظهرلك رقم ترابيزتك.</p>
+<ul id="res"></ul>
+</div>
+</section>
 <section class="tail">
 <a class="btn" href="https://wa.me/201020222932?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D9%85%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D8%B9%D8%B2%D9%88%D9%85%D8%A9%20%D8%A7%D9%84%D8%A5%D9%81%D8%B7%D8%A7%D8%B1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3z"/></svg>كلّم الاستقبال على واتساب</a>
 <footer>لو مش لاقي اسمك، اسأل فريق الاستقبال على الباب. كل سنة وانتم طيبين.</footer>
 </section>
 </main>
+<button type="button" class="jump" id="jump"><span>اعرف ترابيزتك</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
 
 <script>
 {
@@ -271,6 +284,11 @@ function run(){
   res.innerHTML=idx.slice(0,30).map(i=>{const r=D[i];return '<li><button type="button" class="row" data-i="'+i+'"><span><b>'+esc(r[0])+'</b>'+(r[2]?'<small>'+esc(r[2])+'</small>':'')+'</span><i aria-hidden="true">‹</i></button></li>'}).join('');
 }
 q.addEventListener('input',run);
+/* jump to search */
+const jump=$('jump'),findSec=$('find');
+jump.onclick=()=>{findSec.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});setTimeout(()=>q.focus({preventScroll:true}),RM?0:600)};
+if('IntersectionObserver' in window){new IntersectionObserver(es=>{es.forEach(e=>jump.classList.toggle('off',e.isIntersecting||e.boundingClientRect.top<0))},{threshold:.15}).observe(findSec)}
+
 res.addEventListener('click',e=>{const b=e.target.closest('.row');if(b)card(+b.dataset.i)});
 /* ===== share image (1080x1920 story) ===== */
 function starPath(x,cx,cy,R){x.beginPath();STAR.forEach((p,k)=>{const X=cx+p[0]*R,Y=cy+p[1]*R;k?x.lineTo(X,Y):x.moveTo(X,Y)});x.closePath()}
