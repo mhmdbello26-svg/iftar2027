@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#08161f">
+<title>الاستقبال – عزومة رمضان 2027</title>
+<style>
+:root{--bg:#08161f;--card:#0f2a3a;--card2:#133a50;--gold:#e2b04a;--gold2:#f8dc93;--ink:#fff;--mut:#a9bcc6;--ok:#2fa56b;--no:#c4553f}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,"Noto Naskh Arabic",Tahoma,sans-serif;-webkit-tap-highlight-color:transparent}
+button{font:inherit}
+.top{position:sticky;top:0;z-index:5;background:linear-gradient(180deg,#0b2230,#08161fee);padding:12px 14px 10px;border-bottom:1px solid #e2b04a44;backdrop-filter:blur(6px)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.hd h1{margin:0;font-size:18px;color:var(--gold2)}.hd small{color:var(--mut);font-size:12px}
+.net{font-size:12px;padding:3px 10px;border-radius:20px;background:#ffffff14}.net.on{color:#7ee2ad}.net.off{color:#ffb4a3}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.stat{background:var(--card);border-radius:12px;padding:8px;text-align:center;box-shadow:inset 0 0 0 1px #e2b04a33}
+.stat b{display:block;font-size:24px;line-height:1.2}.stat span{font-size:12px;color:var(--mut)}
+.stat.a b{color:#7ee2ad}.stat.y b{color:var(--gold2)}
+.tabs{display:flex;gap:6px}.tabs button{all:unset;flex:1;text-align:center;padding:9px 4px;border-radius:10px;cursor:pointer;font-weight:700;font-size:14px;color:var(--mut);background:#ffffff0d}
+.tabs button[aria-selected=true]{background:var(--gold);color:#10222c}
+.tabs button:focus-visible,.row:focus-visible,.bt:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+main{padding:12px 14px 120px;max-width:720px;margin:0 auto}
+.q{width:100%;font:inherit;font-size:22px;padding:14px 16px;border-radius:14px;border:2px solid var(--gold);background:#fff;color:#10222c}
+.hint{color:var(--mut);font-size:14px;margin:8px 2px}
+ul{list-style:none;margin:8px 0 0;padding:0}
+.row{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;padding:12px;margin:6px 0;border-radius:14px;background:var(--card);box-shadow:inset 0 0 0 1px #ffffff12}
+.row.in{box-shadow:inset 0 0 0 2px var(--ok);background:#123528}
+.row .tn{flex:0 0 64px;height:64px;border-radius:12px;display:grid;place-items:center;font-size:30px;font-weight:800;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#10222c}
+.row .tn.w{font-size:12px;padding:4px;text-align:center;line-height:1.3}
+.row .nm{flex:1;min-width:0}.row .nm b{display:block;font-size:17px}.row .nm small{color:var(--mut);font-size:13px}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:20px;margin-inline-start:6px;font-weight:700}
+.tag.a{background:var(--ok);color:#fff}.tag.y{background:#e2b04a33;color:var(--gold2)}.tag.n{background:#c4553f33;color:#ffb4a3}
+.sheet{position:fixed;inset:auto 0 0 0;z-index:10;background:linear-gradient(180deg,#143e55,#0c2433);border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -20px 60px #000c;text-align:center;transform:translateY(105%);transition:transform .25s}
+.sheet.open{transform:none}
+.sheet .who{font-size:20px;font-weight:800}.sheet .co{color:var(--mut);font-size:14px}
+.sheet .bign{font-size:110px;line-height:1;font-weight:900;color:var(--gold2);text-shadow:0 0 30px #e2b04a66;margin:8px 0}
+.sheet .bign.w{font-size:28px;margin:18px 0}
+.sheet .lbl{color:var(--mut);font-size:14px}
+.bt{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:16px;border-radius:14px;font-weight:800;font-size:19px;margin-top:10px;text-align:center}
+.bt.go{background:var(--ok);color:#fff}.bt.undo{background:#ffffff14;color:#ffb4a3;font-size:15px;padding:12px}.bt.x{background:transparent;color:var(--mut);font-size:15px;padding:10px}
+.bt.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#10222c}
+.dim{position:fixed;inset:0;background:#0009;z-index:9;display:none}.dim.open{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:8px}
+.tb{all:unset;cursor:pointer;box-sizing:border-box;background:var(--card);border-radius:12px;padding:10px 6px;text-align:center;box-shadow:inset 0 0 0 1px #ffffff12}
+.tb b{display:block;font-size:24px;color:var(--gold2)}.tb span{font-size:13px;color:var(--mut)}
+.tb .bar{height:6px;border-radius:4px;background:#ffffff14;margin-top:6px;overflow:hidden}.tb .bar i{display:block;height:100%;background:var(--ok)}
+.tb.full{box-shadow:inset 0 0 0 2px var(--ok)}
+.gate{min-height:100vh;display:grid;place-items:center;padding:20px}
+.gate form{width:100%;max-width:360px;background:var(--card);padding:24px;border-radius:20px;text-align:center;box-shadow:0 0 0 1px #e2b04a55}
+.gate h1{color:var(--gold2);margin:0 0 6px;font-size:22px}.gate p{color:var(--mut);margin:0 0 16px}
+.gate input{width:100%;font:inherit;font-size:28px;letter-spacing:8px;text-align:center;padding:12px;border-radius:12px;border:2px solid var(--gold);margin-bottom:6px}
+.err{color:#ffb4a3;min-height:1.4em;margin:4px 0}
+.walk{margin-top:14px;padding:14px;border-radius:14px;background:#ffffff0a;box-shadow:inset 0 0 0 1px #e2b04a44}
+.walk p{margin:0 0 8px;font-weight:700}
+.toast{position:fixed;top:12px;left:50%;transform:translate(-50%,-150%);z-index:20;background:var(--ok);color:#fff;padding:10px 18px;border-radius:30px;font-weight:800;transition:transform .25s;box-shadow:0 10px 30px #0008}
+.toast.show{transform:translate(-50%,0)}
+[hidden]{display:none!important}
+</style></head><body>
+<div class="gate" id="gate"><form id="gf"><h1>صفحة الاستقبال</h1><p>عزومة إفطار رمضان 2027<br>اكتب الرقم السري بتاع فريق الاستقبال</p>
+<input id="pin" inputmode="numeric" autocomplete="off" aria-label="الرقم السري"><div class="err" id="gerr" role="alert"></div>
+<button class="bt gold" type="submit">ادخل</button></form></div>
+<div id="app" hidden>
+<div class="top"><div class="hd"><div><h1>الاستقبال</h1><small id="me"></small></div><span class="net" id="net">...</span></div>
+<div class="stats"><div class="stat a"><b id="sA">0</b><span>وصلوا</span></div><div class="stat y"><b id="sY">0</b><span>أكدوا</span></div><div class="stat"><b id="sT">0</b><span>في الكشف</span></div></div>
+<div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-t="find">دوّر على اسم</button><button role="tab" aria-selected="false" data-t="tables">الترابيزات</button><button role="tab" aria-selected="false" data-t="last">آخر الواصلين</button></div></div>
+<main>
+<section id="t-find"><input class="q" id="q" type="search" placeholder="اكتب اسم الضيف..." autocomplete="off" aria-label="اسم الضيف"><p class="hint" id="hint" role="status">اكتب أول حرفين من الاسم.</p><ul id="res"></ul>
+<div class="walk" id="walk" hidden><p>ضيف مش في الكشف؟ سجّله هنا</p><input class="q" id="wn" placeholder="اسم الضيف" aria-label="اسم ضيف من بره الكشف" style="font-size:18px"><input class="q" id="wt" inputmode="numeric" placeholder="رقم الترابيزة اللي هيقعد عليها" aria-label="رقم الترابيزة" style="font-size:18px;margin-top:8px"><button class="bt gold" id="wgo" type="button">سجّل وصوله</button></div></section>
+<section id="t-tables" hidden><p class="hint" id="tbh">دوس على أي ترابيزة تشوف مين عليها ومين وصل.</p><div class="grid" id="grid"></div><ul id="tbl"></ul></section>
+<section id="t-last" hidden><ul id="last"></ul></section>
+</main></div>
+<div class="dim" id="dim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sw"><div class="who" id="sw"></div><div class="co" id="sc"></div><div class="lbl" id="sl">ترابيزة رقم</div><div class="bign" id="sn"></div><div id="ss"></div>
+<button class="bt go" id="sgo" type="button">✓ وصل – سجّل حضوره</button><button class="bt undo" id="sun" type="button" hidden>اتسجل بالغلط؟ الغي الوصول</button><button class="bt x" id="sx" type="button">رجوع</button></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const D=[["محمد حنفي ربيع إبراهيم", "4", "ARAM"], ["فاطمة عطاا الله السيد زهران", "2", "ARAM"], ["تامر احمد عطية احمد", "10", "ARAM"], ["احمد السيد احمد بنداري", "6", "ARAM"], ["حسام الدين مصطفي صادق", "10", "ARAM"], ["فاطمة خالد محمد فهمي", "2", "ARAM"], ["محمود السيد عليوة إبراهيم عسكر", "8", "ARAM"], ["ناصر عز الدين محمد حسن", "8", "ARAM"], ["محمد مختار رسلان سعيد", "8", "ARAM"], ["جمال صبحي سالم مصطفي", "", "ARAM"], ["محمد إبراهيم محمد عبدالشافي", "8", "ARAM"], ["احمد عز الدين محمد حسن", "", "ARAM"], ["حسن محمد حسين محمد رسلان", "", "ARAM"], ["حاتم أنور عبدالعزيز الشامي", "8", "ARAM"], ["رجب عبدالوهاب راجح سالم", "9", "ARAM"], ["يوسف شعبان معوض عبدالعظيم", "9", "ARAM"], ["محمد حمدان عمر محمد الناجح", "10", "ARAM"], ["احمد حمدالله علي محمد", "3", "ARAM"], ["محمد مرعي عبدالله عبدالمقصود نصر", "3", "ARAM"], ["خالد سيد مصطفي", "3", "ARAM"], ["فارس ايمن محمد حسانين", "6", "ARAM"], ["خالد فارس", "9", "ARAM"], ["عماد شعبان معوض عبدالعظيم", "9", "ARAM"], ["يوسف محمد صابر سيد", "6", "ARAM"], ["عبدالرحمن علي فوزي السيد", "6", "ARAM"], ["حسن عبدالرازق حسن عبدالرازق", "4", "ARAM"], ["احمد ايمن محمد عبدالغني", "", "ARAM"], ["طارق زياد مصطفي محمد ابراهيم", "3", "ARAM"], ["ايمن عبدالفتاح احمد عبدالفتاح", "9", "ARAM"], ["عبدالله ربيع فتحي زكي", "9", "ARAM"], ["محمد علي محمود موسي الخولي", "9", "ARAM"], ["زياد علي عبدالخالق علي", "3", "ARAM"], ["يوسف محمد", "", "ARAM"], ["احمد محمد عطية عبدالمقصود", "", "ARAM"], ["محمد كمال حسني ياسين", "6", "ARAM"], ["احمد محسن رضوان محمد", "10", "ARAM"], ["هشام ناصر خليفة عوض", "8", "ARAM"], ["مصطفي احمد عزيز عبدالرازق", "4", "ARAM"], ["ابراهيم محسب ابراهيم محمد", "4", "ARAM"], ["فارس حسين معوض عبدالعظيم", "6", "ARAM"], ["ايهاب عربي محمد محمد", "8", "ARAM"], ["محمد مجدي عبدالوهاب احمد شهاب", "8", "ARAM"], ["احمد صبري محمد", "10", "DAR"], ["سارة شريف فااروق محمد", "2", "DAR"], ["محمد عراقي عبدالله عراقي", "5", "DAR"], ["احمد صلاح علي السيد جبر", "4", "DAR"], ["يوسف شعبان عبدالمنعم مازن", "", "DAR"], ["فكري فولي محمد احمد", "5", "DAR"], ["سامي عبدالله رجب مرسال", "5", "DAR"], ["يسري احمد محمد السيد", "5", "DAR"], ["محمود العريان عبدالله", "4", "DAR"], ["علاء ورداني محمد محمد", "7", "DAR"], ["عبدالله حسين فتحي احمد", "10", "DAR"], ["محمد فوزي محمد حسن", "5", "DAR"], ["حسام جمعه علي حسن العجوز", "5", "DAR"], ["محمد عبدالمنعم محي الدين علي", "4", "DAR"], ["محمد جميل عبدالغفار منصور ابو الخير", "3", "DAR"], ["احمد امير شيبل شريف", "7", "DAR"], ["عمر رمضان حامد حسن", "3", "DAR"], ["معتز سيد", "5", "DAR"], ["احمد ماهر احمد", "4", "DAR"], ["طارق عادل محمد عبدالجيد", "7", "DAR"], ["عمرو محمد محمد كامل جادالله", "6", "DAR"], ["السيد عبدالقادر ابراهيم", "5", "DAR"], ["امجد نمر وديع مهني سعيد", "7", "DAR"], ["يوسف حنفي ربيع ابراهيم", "7", "DAR"], ["عمار ياسر متولي", "7", "DAR"], ["احمد محمد طلبة عبدالمنعم", "7", "DAR"], ["محمد محسن مسعد محمد الجلف", "39", "DAR"], ["احمد هاني سعيد محمد علي الشيخ علي", "39", "DAR"], ["محمد جمال السيد محمود", "12", "EL-HAMD"], ["محمد عبدربه فرج", "12", "EL-HAMD"], ["محمود محمد فاروق", "15", "EL-HAMD"], ["احمد محمد رشاد امين احمد عرابي", "12", "EL-HAMD"], ["ياسر متولي متولي محمود", "", "EL-HAMD"], ["علي احمد علي محمد", "12", "EL-HAMD"], ["مصطفي الشرقاوي محمد اسماعيل", "12", "EL-HAMD"], ["اسراء عبدالحميد معوض", "1", "EL-HAMD"], ["منصور جلال احمد عيد", "12", "EL-HAMD"], ["خالد احمد عيد احمد جمعة", "12", "EL-HAMD"], ["عبدالله عبدالحميد معوض", "", "EL-HAMD"], ["محمد فايق حسنين عثمان", "13", "EL-HAMD"], ["احمد محمد نجيب احمد ابو رحاب", "13", "EL-HAMD"], ["عمرو عبدالفتاح السيد متولي", "15", "EL-HAMD"], ["اسماء خالد حسن الدمرداش", "1", "EL-HAMD"], ["عليه عبدالحميد معوض", "1", "EL-HAMD"], ["خالد رضا محمود محمد محمد السيد", "12", "EL-HAMD"], ["ساره محمد حسن عبدالغني محمد", "1", "EL-HAMD"], ["عبدالله ماهر عبدالمطلب رجب", "13", "EL-HAMD"], ["مصطفي خالد عبدالفتاح درويش", "13", "EL-HAMD"], ["عمرو حسن محمد", "42", "Metal Fabrication"], ["معوض علي عبد العزيز", "42", "Metal Fabrication"], ["منة اللة محسن احمد", "2", "Metal Fabrication"], ["حبيبة سامح احمد", "2", "Metal Fabrication"], ["اية حمدي امين", "2", "Metal Fabrication"], ["حسام عبد العال احمد", "42", "Metal Fabrication"], ["عبد الرحمن محمد عبد النبي", "42", "Metal Fabrication"], ["معاذ مصطفي عبدو", "42", "Metal Fabrication"], ["خالد محمد محمد", "42", "Metal Fabrication"], ["عفيفي رفعت عفيفي", "42", "Metal Fabrication"], ["مريم مصطفي عبدة اسماعيل", "43", "Metal Fabrication"], ["محمد معتمد محمد علي", "42", "Metal Fabrication"], ["صلاح احمد عبدالعال حسن", "44", "Metal Fabrication"], ["علي محمد علي عبدالعزيز", "44", "Metal Fabrication"], ["احمد عادل محمد عبدالجواد", "7", "Metal Fabrication"], ["مصطفي كامل علي حافظ", "44", "Metal Fabrication"], ["احمد دسوقي محمد محمود", "44", "Metal Fabrication"], ["عبدالله اشرف عبدالراضي همام", "44", "Metal Fabrication"], ["محمد احمد حسين عسران", "44", "Metal Fabrication"], ["ميادة محمد سيد بهنسي", "43", "Metal Fabrication"], ["سكر ابراهيم محمود علي شكر", "43", "Metal Fabrication"], ["أبو الحسن إسماعيل خليفة", "13", "EL-HAMD"], ["عماد محمود مرسي حسين", "13", "EL-HAMD"], ["اسلام محمد عيد عواد", "13", "EL-HAMD"], ["احمد محمد محمود احمد", "13", "EL-HAMD"], ["سيد عبدالله متولي شيبة", "40", "EL-HAMD"], ["مصطفي سعد ابراهيم صوان", "40", "EL-HAMD"], ["ابراهيم رباح بركات رزق بركات", "40", "EL-HAMD"], ["يوسف محمد ابراهيم مصطفي", "40", "EL-HAMD"], ["حمدي عماد السيد عودة", "40", "EL-HAMD"], ["احمد حمدي ابراهيم سالم خلف", "40", "EL-HAMD"], ["عبدالحمن محمد السيد محمود", "40", "EL-HAMD"], ["هشام نادر هشام محمد الديب", "40", "EL-HAMD"], ["سعد مصطفي سعد ابراهيم", "41", "EL-HAMD"], ["محمد محمود صادق", "29", "ضيف م ابراهيم"], ["احمد نجم", "29", "ضيف م ابراهيم"], ["ابراهيم جمعه", "29", "ضيف م ابراهيم"], ["احمد سعيد", "29", "ضيف م ابراهيم"], ["عم محمود عبدالحميد", "29", "ضيف م ابراهيم"], ["الرائد ابراهيم", "28", "ضيف م ابراهيم"], ["الرائد احمد عفيفي", "28", "ضيف م ابراهيم"], ["الرائد ابراهيم سامي", "", "ضيف م ابراهيم"], ["العقيد حازم", "28", "ضيف م ابراهيم"], ["كريم مستقبل", "28", "ضيف م ابراهيم"], ["احمد منجود", "28", "ضيف م ابراهيم"], ["احمد خليل", "36", "ضيف م ابراهيم"], ["عبدالرحمن الغرباوي", "27", "ضيف م ابراهيم"], ["علي الغرباوي", "27", "ضيف م ابراهيم"], ["احمد عبدالهادي", "27", "ضيف م ابراهيم"], ["اشرف جبر", "27", "ضيف م ابراهيم"], ["هاني عبدالمنعم", "27", "ضيف م ابراهيم"], ["عبدالرحمن هاني", "27", "ضيف م ابراهيم"], ["محمد طارق", "30", "ضيف م ابراهيم"], ["الحج طارق", "30", "ضيف م ابراهيم"], ["احمد عبداللطيف", "30", "ضيف م ابراهيم"], ["ايمن عبداللطيف", "30", "ضيف م ابراهيم"], ["علاء غرف", "30", "ضيف م ابراهيم"], ["احمد شكري اوتاك", "30", "ضيف م ابراهيم"], ["محمد امجد", "30", "ضيف م ابراهيم"], ["جمال الامن", "29", "ضيف م ابراهيم"], ["محمد رمضان", "31", "ضيف م ابراهيم"], ["احمد الشرشابي", "34", "ضيف م ابراهيم"], ["ابو بكر رخام", "34", "ضيف م ابراهيم"], ["عبدالوهاب راجح", "29", "ضيف م ابراهيم"], ["مصطفي صابحه", "35", "ضيف م ابراهيم"], ["احمد مصطفي صابحه", "33", "ضيف م ابراهيم"], ["اسامه حمدالله", "3", "ضيف م ابراهيم"], ["طارق عبدربه", "35", "ضيف م ابراهيم"], ["عمرعبدربه", "35", "ضيف م ابراهيم"], ["يوسف فسفور", "33", "ضيف م ابراهيم"], ["م احمد عبدالشكور", "36", "ضيف م ابراهيم"], ["بيبو الصين", "36", "ضيف م ابراهيم"], ["م مصطفي دسوقي", "36", "ضيف م ابراهيم"], ["م مصطفي عطية", "", "ضيف م ابراهيم"], ["م احمد عشماوي", "35", "ضيف م ابراهيم"], ["وليد عرفان ميجا", "38", "ضيف م ابراهيم"], ["احمد فريد", "37", "ضيف م ابراهيم"], ["م اسامه رمضان", "36", "ضيف م ابراهيم"], ["محمد سعد", "37", "ضيف م ابراهيم"], ["محمد البحيري", "36", "ضيف م ابراهيم"], ["طارق مصنع", "", "ضيف م ابراهيم"], ["عمر مصنع", "", "ضيف م ابراهيم"], ["محمد منسي", "33", "ضيف م ابراهيم"], ["احمد مصطفي", "", "ضيف م ابراهيم"], ["سعيد شحاتة", "33", "ضيف م ابراهيم"], ["م عمر الجرنوسي", "35", "ضيف م ابراهيم"], ["علاء كرم غرف", "36", "ضيف م ابراهيم"], ["م علي العدوي", "33", "ضيف م ابراهيم"], ["م محمد صابر", "35", "ضيف م ابراهيم"], ["احمد حمدي", "", "ضيف م حلبي"], ["م مهتدي", "", "ضيف م حلبي"], ["م سليم", "", "ضيف م حلبي"], ["كريم عادل", "", "ضيف م حلبي"], ["عماد نورث بوينت", "", "ضيف م حلبي"], ["محمد يسري ايجي ماك", "", "ضيف م حلبي"], ["يحي", "", "ضيف م حلبي"], ["عمرو حامد", "", "ضيف م حلبي"], ["تامر الهجان", "", "ضيف م حلبي"], ["فاطمة سعد(دار العالمية)", "", "ضيف م حلبي"], ["اسلام محمود الرواد", "", "ضيف م حلبي"], ["اسلام مشتريات الرواد", "", "ضيف م حلبي"], ["hr القطار السريع", "", "ضيف م حلبي"], ["احمد زكريا اوراسكوم", "", "ضيف م حلبي"], ["م رحاب اوراسكوم", "", "ضيف م حلبي"], ["سالم", "", "ضيف م حلبي"], ["حسن RBC", "", "ضيف م حلبي"], ["احمد سعد الخرافي", "", "ضيف م حلبي"], ["تامر GPI", "", "ضيف م حلبي"], ["وليد", "", "ضيف م حلبي"], ["م محمد سمير كونترايد", "", "ضيف م حلبي"], ["م محمد ماهر", "", "ضيف م حلبي"], ["م احمد ابراهيم", "", "ضيف م حلبي"], ["م احمد علاء", "", "ضيف م حلبي"], ["م احمد عادل", "", "ضيف م حلبي"], ["م اسلام عياد", "", "ضيف م حلبي"], ["م سالم مياه الشرب", "", "ضيف م حلبي"], ["سليم", "", "ضيف م حلبي"], ["وليد عرابي", "", "ضيف م حلبي"], ["احمد عصام", "", "ضيف م حلبي"], ["سعد سمير", "", "ضيف م حلبي"], ["سعيد جفجافة", "", "ضيف م حلبي"], ["عبدالرحمن ابراج اليمن", "", "ضيف م حلبي"], ["المقدم صلاح جمال", "", "ضيف م حلبي"], ["ATCI م محمود شاهين", "", "ضيف م حلبي"], ["حمدي السويدي", "", "ضيف م فاطمة"], ["نوران السويدي", "", "ضيف م فاطمة"], ["فورينا ادلر", "", "ضيف م فاطمة"], ["فورينا ادلر1", "", "ضيف م فاطمة"], ["فورينا ادلر2", "", "ضيف م فاطمة"], ["فورينا ادلر3", "", "ضيف م فاطمة"], ["م شروق بدرالدين", "", "ضيف م فاطمة"], ["م محمد توفيق بدر الدين", "", "ضيف م فاطمة"], ["م عصام رودات", "", "ضيف م فاطمة"], ["م احمد حمدي الغربلي", "", "ضيف م فاطمة"], ["احمد ابو الجود دار العاليمه", "", "ضيف م فاطمة"], ["الشاذلي هيدرو", "", "ضيف م فاطمة"], ["ابراهيم MEPS", "", "ضيف م فاطمة"], ["م عبدالمقصود", "", "ضيف م فاطمة"], ["م حمد فضيل إتاره", "", "ضيف م فاطمة"], ["محمد إتاره", "", "ضيف م فاطمة"], ["م احمد اسماعيل سكاس", "", "ضيف م فاطمة"], ["م حسين اسكاي", "", "ضيف م فاطمة"], ["م ابراهيم تلحسن والحسين", "", "ضيف م فاطمة"], ["م عادل الحسن والحسين", "", "ضيف م فاطمة"], ["م محمد عبدالتواب الشوربجي", "", "ضيف م فاطمة"], ["احمد بسطاويسي الشوربجي", "", "ضيف م فاطمة"], ["محمد سعيد مياه الشرب", "", "ضيف م فاطمة"], ["عمرو ايجي ماك", "", "ضيف م فاطمة"], ["حسام تادا", "", "ضيف م سارة"], ["مي تادا", "", "ضيف م سارة"], ["عمر معمار 90", "", "ضيف م سارة"], ["م وليد شركه تاب", "", "ضيف م سارة"], ["م هيثم الهويدي", "", "ضيف م سارة"], ["مؤمن الكوفري", "", "ضيف م سارة"], ["مصطفي الكوفري", "", "ضيف م سارة"], ["محمد ممدوح جرين ماس", "", "ضيف م سارة"], ["محمد عواد", "", "ضيف م سارة"], ["كمال صوفي", "", "ضيف م سارة"], ["هلال صوفي", "", "ضيف م سارة"], ["احمد السيد الكيان", "", "ضيف م سارة"], ["الاء الكيان", "", "ضيف م سارة"], ["ايهاب الكيان", "", "ضيف م سارة"], ["عصام وزاره الصحه", "", "ضيف م سارة"], ["محمد عبدالفتاح وزارة الصحه", "", "ضيف م سارة"], ["علي SS", "", "ضيف م سارة"], ["فاتن جيرة", "", "ضيف م سارة"], ["سامح السواح الخرافي", "", "ضيف م يوسف"], ["م محمد كمال الخرافي", "", "ضيف م يوسف"], ["شاكر شركه الرحمه", "", "ضيف م يوسف"], ["ايمن ابو الرجال", "", "ضيف م يوسف"], ["خالد رجب", "", "ضيف م يوسف"], ["احمد خضر", "", "ضيف م يوسف"], ["أمل عبدالحميد", "1", ""], ["روان", "1", ""], ["انجي", "1", ""], ["سما عبدالحميد", "2", ""], ["اسماء محمد عثمان", "2", ""], ["احمد عطية", "6", ""], ["عبدالرحمن تامر", "10", ""], ["علي تامر", "10", ""], ["علي تامر", "10", ""], ["علي محمد معوض", "11", ""], ["عز محمد معوض", "11", ""], ["سيف محمد معوض", "11", ""], ["أحمد محمد معوض", "11", ""], ["اسلام زكي", "14", "ضيف EL-HAMD"], ["حسين عمارة", "14", "ضيف EL-HAMD"], ["احمد حسني", "14", "ضيف EL-HAMD"], ["محمد عبد الحافظ", "14", "ضيف EL-HAMD"], ["الحج عبدالحميد", "14", "ضيف EL-HAMD"], ["عبدالله", "14", "ضيف EL-HAMD"], ["عماد عبدالمقصود", "16", "ضيف EL-HAMD"], ["هاني مكرم", "15", "ضيف EL-HAMD"], ["كريم مكرم", "15", "ضيف EL-HAMD"], ["رامي جمرك", "16", "ضيف EL-HAMD"], ["رمضان أبو ليلة", "15", "ضيف EL-HAMD"], ["ايمن دحروج", "16", "ضيف EL-HAMD"], ["صبري جهد فائق", "15", "ضيف EL-HAMD"], ["سامح دحروج", "16", "ضيف EL-HAMD"], ["إيهاب عرفه", "17", "ضيف EL-HAMD"], ["م سارة ا ياسر", "18", "ضيف EL-HAMD"], ["سامح عرفه", "17", "ضيف EL-HAMD"], ["ا شرين", "18", "ضيف EL-HAMD"], ["كريم عرفه", "17", "ضيف EL-HAMD"], ["ا دعاء", "18", "ضيف EL-HAMD"], ["شريف مسعد", "17", "ضيف EL-HAMD"], ["ا ياسر", "18", "ضيف EL-HAMD"], ["علاء سعيد", "17", "ضيف EL-HAMD"], ["الكابتن", "18", "ضيف EL-HAMD"], ["الحج محمد معوض", "17", "ضيف EL-HAMD"], ["عبدالله الحلواني", "17", "ضيف EL-HAMD"], ["معتز الحلواني", "17", "ضيف EL-HAMD"], ["مؤمن", "18", "ضيف EL-HAMD"], ["م ابراهيم", "30", ""], ["م مصطفي عبدالعظيم", "36", ""]];const API="";
+const $=id=>document.getElementById(id);
+const nz=s=>String(s).replace(/[ً-ْـ]/g,'').replace(/[أإآا]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/\s+/g,' ').trim();
+const strip=s=>s.replace(/^(م|ا|أ)\s+/,'');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const W=D.map(r=>nz(strip(r[0])));
+const isNum=t=>/^\d+$/.test(t);
+let PIN='',ARR=new Map(),RS=new Map(),Q=[],online=false;
+const ls={get:(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+/* ---------- gate ---------- */
+async function api(params){const u=API+'?'+new URLSearchParams(Object.assign({pin:PIN},params));const r=await fetch(u);return r.json()}
+async function enter(p){PIN=p;
+  if(!API){start();return}
+  try{const j=await api({a:'state'});if(!j.ok&&j.error==='pin'){$('gerr').textContent='الرقم السري غلط';PIN='';return}
+    ls.set('pin',p);apply(j);start();}catch(e){ls.set('pin',p);start()}}
+$('gf').addEventListener('submit',e=>{e.preventDefault();const v=$('pin').value.trim();if(v)enter(v)});
+function start(){$('gate').hidden=true;$('app').hidden=false;
+  ARR=new Map(ls.get('arr',[]).map(a=>[a[0],a]));Q=ls.get('q',[]);
+  $('me').textContent=API?'متصل بالشيت – كل الموبايلات شايفة نفس الحضور':'وضع بدون نت – الحضور متسجل على الموبايل ده بس';
+  $('sT').textContent=D.length;render();if(API){sync();setInterval(sync,15000)}else{net(false,'محلي')}$('q').focus()}
+const saved=ls.get('pin','');if(saved||!API){if(!API)enter('');else enter(saved)}
+/* ---------- state ---------- */
+function apply(j){if(!j||!j.ok)return;ARR=new Map(j.arrived.map(a=>[a[0],a]));
+  Q.forEach(o=>{if(o.a==='in')ARR.set(o.n,[o.n,o.t,o.c,o.h,o.w?1:0]);else ARR.delete(o.n)});
+  RS=new Map(j.rsvp);ls.set('arr',[...ARR.values()]);render()}
+function net(on,txt){online=on;const n=$('net');n.className='net '+(on?'on':'off');n.textContent=txt||(on?'● متصل':'● مفيش نت')}
+let syncing=false;
+async function sync(){if(syncing||!API)return;syncing=true;
+  try{while(Q.length){const o=Q[0];await api({a:o.a,n:o.n,t:o.t||'',c:o.c||'',w:o.w?1:'',by:ls.get('by','')});Q.shift();ls.set('q',Q)}
+    apply(await api({a:'state'}));net(true)}catch(e){net(false,'● مفيش نت – '+(Q.length?Q.length+' مستني يترفع':'شغال من غير نت'))}
+  syncing=false}
+const hm=()=>new Date().toTimeString().slice(0,5);
+function mark(r,w){const o={a:'in',n:r[0],t:r[1],c:r[2],w:w?1:0,h:hm()};ARR.set(o.n,[o.n,o.t,o.c,o.h,o.w]);Q.push(o);ls.set('q',Q);ls.set('arr',[...ARR.values()]);render();toast('✓ '+strip(o.n).split(' ')[0]+' وصل'+(isNum(o.t)?' – ترابيزة '+o.t:''));sync()}
+function unmark(n){ARR.delete(n);Q.push({a:'undo',n});ls.set('q',Q);ls.set('arr',[...ARR.values()]);render();sync()}
+/* ---------- ui ---------- */
+let tt;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),1800)}
+function tag(n){return ARR.has(n)?'<span class="tag a">وصل '+esc(ARR.get(n)[3]||'')+'</span>':RS.get(n)==='y'?'<span class="tag y">أكد</span>':RS.get(n)==='n'?'<span class="tag n">اعتذر</span>':''}
+function rowHTML(r,i){const t=r[1];return '<li><button type="button" class="row'+(ARR.has(r[0])?' in':'')+'" data-i="'+i+'"><span class="tn'+(isNum(t)?'':' w')+'">'+esc(t||'—')+'</span><span class="nm"><b>'+esc(r[0])+'</b><small>'+esc(r[2]||'')+'</small>'+tag(r[0])+'</span></button></li>'}
+function search(){const v=nz(strip($('q').value));const res=$('res');
+  if(v.length<2){res.innerHTML='';$('hint').textContent='اكتب أول حرفين من الاسم.';$('walk').hidden=true;return}
+  const parts=v.split(' ').filter(Boolean),flat=v.replace(/\s/g,'');const idx=[];
+  D.forEach((r,i)=>{if(parts.every(p=>W[i].includes(p))||W[i].replace(/\s/g,'').includes(flat))idx.push(i)});
+  const sc=i=>{const w=W[i];return w===v?0:w.startsWith(v)?1:w.includes(v)?2:3};idx.sort((a,b)=>sc(a)-sc(b)||W[a].localeCompare(W[b],'ar'));
+  $('hint').textContent=idx.length?idx.length+' نتيجة – دوس على الاسم':'مش في الكشف.';
+  res.innerHTML=idx.slice(0,25).map(i=>rowHTML(D[i],i)).join('');$('walk').hidden=idx.length>0&&v.length<4;if(!idx.length)$('wn').value=$('q').value}
+$('q').addEventListener('input',search);
+document.addEventListener('click',e=>{const b=e.target.closest('.row');if(b&&b.dataset.i!=null)open(+b.dataset.i)});
+let cur=null;
+function open(i){const r=D[i];cur=r;$('sw').textContent=r[0];$('sc').textContent=r[2]||'';
+  const n=isNum(r[1]);$('sl').textContent=n?'ترابيزة رقم':'الترابيزة';$('sn').textContent=r[1]||'لسه متحددتش';$('sn').className='bign'+(n?'':' w');
+  const ins=ARR.has(r[0]);$('ss').innerHTML=tag(r[0]);$('sgo').hidden=ins;$('sun').hidden=!ins;
+  $('sheet').classList.add('open');$('dim').classList.add('open');(ins?$('sx'):$('sgo')).focus()}
+function close(){$('sheet').classList.remove('open');$('dim').classList.remove('open');cur=null}
+$('sgo').onclick=()=>{if(cur){mark(cur);close();$('q').value='';search();$('q').focus()}};
+$('sun').onclick=()=>{if(cur){unmark(cur[0]);close()}};
+$('sx').onclick=close;$('dim').onclick=close;document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+$('wgo').onclick=()=>{const n=$('wn').value.trim();if(n.length<2){$('wn').focus();return}mark([n,$('wt').value.trim(),'ضيف من بره الكشف'],1);$('wn').value='';$('wt').value='';$('q').value='';search()};
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
+  ['find','tables','last'].forEach(t=>$('t-'+t).hidden=t!==b.dataset.t);render()});
+let curT=null;
+function render(){
+  $('sA').textContent=ARR.size;$('sY').textContent=[...RS.values()].filter(v=>v==='y').length;
+  if($('q').value)search();
+  const T={};D.forEach((r,i)=>{if(isNum(r[1]))(T[r[1]]=T[r[1]]||[]).push(i)});
+  $('grid').innerHTML=Object.keys(T).sort((a,b)=>a-b).map(k=>{const a=T[k].filter(i=>ARR.has(D[i][0])).length+[...ARR.values()].filter(x=>x[4]&&x[1]===k).length,n=T[k].length;
+    return '<button type="button" class="tb'+(a>=n?' full':'')+'" data-t="'+k+'"><b>'+k+'</b><span>'+a+' من '+n+'</span><div class="bar"><i style="width:'+Math.min(100,a/n*100)+'%"></i></div></button>'}).join('');
+  if(curT&&T[curT]){$('tbl').innerHTML='<li class="hint">ترابيزة '+curT+'</li>'+T[curT].map(i=>rowHTML(D[i],i)).join('')+[...ARR.values()].filter(x=>x[4]&&x[1]===curT).map(x=>'<li><div class="row in"><span class="tn">'+esc(curT)+'</span><span class="nm"><b>'+esc(x[0])+'</b><small>ضيف من بره الكشف</small><span class="tag a">وصل '+esc(x[3])+'</span></span></div></li>').join('')}
+  const L=[...ARR.values()].sort((a,b)=>String(b[3]).localeCompare(String(a[3])));
+  $('last').innerHTML=L.length?L.slice(0,60).map(a=>{const i=D.findIndex(r=>r[0]===a[0]);return i>=0?rowHTML(D[i],i):'<li><div class="row in"><span class="tn'+(isNum(a[1])?'':' w')+'">'+esc(a[1]||'—')+'</span><span class="nm"><b>'+esc(a[0])+'</b><small>ضيف من بره الكشف</small><span class="tag a">وصل '+esc(a[3])+'</span></span></div></li>'}).join(''):'<li class="hint">لسه محدش وصل.</li>'}
+$('grid').addEventListener('click',e=>{const b=e.target.closest('.tb');if(b){curT=b.dataset.t;render();$('tbl').scrollIntoView({behavior:'smooth'})}});
+</script></body></html>
