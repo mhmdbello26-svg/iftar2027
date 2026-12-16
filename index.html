@@ -236,7 +236,7 @@ function beacon(u){return new Promise(res=>{const i=new Image();let d=0;const f=
 async function send(u){try{await fetch(u,{mode:'no-cors',cache:'no-store',credentials:'omit'})}catch(e){await beacon(u)}}
 async function sendRsvp(r,s){const box=$('rsvp'),m=$('rmsg');if(!box)return;
   box.querySelectorAll('button').forEach(b=>{b.disabled=true;b.classList.toggle('on',b.dataset.s===s)});m.textContent='بنسجّل ردك...';
-  try{const u=API+'?a=rsvp&s='+s+'&n='+encodeURIComponent(r[0])+'&t='+encodeURIComponent(r[1]||'')+'&c='+encodeURIComponent(r[2]||'');
+  try{const u=API+'?a=rsvp&s='+s+'&n='+encodeURIComponent(r[0])+'&t='+encodeURIComponent(r[1]||'')+'&co='+encodeURIComponent(r[2]||'');
     let j=null;try{j=await call(u)}catch(e){await send(u)}
     if(j&&!j.ok){m.textContent='في مشكلة في التسجيل: '+(j.error||'');box.querySelectorAll('button').forEach(b=>b.disabled=false);return}
     try{localStorage.setItem('rsvp:'+r[0],s)}catch(e){}
