@@ -230,12 +230,12 @@ function rsvp(r){const tb=/^\d+$/.test(r[1])?' – ترابيزة '+r[1]:'';
   if(API){let done='';try{done=localStorage.getItem('rsvp:'+r[0])||''}catch(e){}
     return '<div class="rsvp" id="rsvp"><p class="rq">هتقدر تحضر؟</p><button type="button" class="yes'+(done==='yes'?' on':'')+'" data-s="yes">✓ هحضر إن شاء الله</button><button type="button" class="no'+(done==='no'?' on':'')+'" data-s="no">مش هقدر أحضر</button><p class="rmsg" id="rmsg" role="status">'+(done==='yes'?'اتسجل إنك جاي. نورتنا ✨':done==='no'?'اتسجل اعتذارك. رمضان كريم':'')+'</p></div>'}
   return '<div class="rsvp"><a class="yes" target="_blank" rel="noopener" href="'+esc(wa(RS,'السلام عليكم، أنا '+r[0]+tb+'، بأكد حضوري لعزومة الإفطار إن شاء الله'))+'">هحضر إن شاء الله</a><a class="no" target="_blank" rel="noopener" href="'+esc(wa(RS,'السلام عليكم، أنا '+r[0]+'، للأسف مش هقدر أحضر عزومة الإفطار. رمضان كريم'))+'">مش هقدر أحضر</a></div>'}
-function jsonp(u){return new Promise((res,rej)=>{const cb='cb'+Date.now()+Math.floor(Math.random()*1e6),s=document.createElement('script');const t=setTimeout(()=>{fin();rej('timeout')},15000);function fin(){clearTimeout(t);try{delete window[cb]}catch(e){window[cb]=undefined}s.remove()}window[cb]=j=>{fin();res(j)};s.onerror=()=>{fin();rej('err')};s.src=u+'&cb='+cb;document.head.appendChild(s)})}
-async function call(u){try{return await jsonp(u)}catch(e){return await (await fetch(u)).json()}}
+function jsonp(u){return new Promise((res,rej)=>{const cb='cb'+Date.now()+Math.floor(Math.random()*1e6),s=document.createElement('script');const t=setTimeout(()=>{fin();rej('timeout')},8000);function fin(){clearTimeout(t);try{delete window[cb]}catch(e){window[cb]=undefined}s.remove()}window[cb]=j=>{fin();res(j)};s.onerror=()=>{fin();rej('err')};s.src=u+'&cb='+cb;document.head.appendChild(s)})}
+async function call(u){try{return await (await fetch(u,{cache:'no-store',credentials:'omit'})).json()}catch(e){return await jsonp(u)}}
 async function sendRsvp(r,s){const box=$('rsvp'),m=$('rmsg');if(!box)return;
   box.querySelectorAll('button').forEach(b=>{b.disabled=true;b.classList.toggle('on',b.dataset.s===s)});m.textContent='بنسجّل ردك...';
   try{const u=API+'?a=rsvp&s='+s+'&n='+encodeURIComponent(r[0])+'&t='+encodeURIComponent(r[1]||'')+'&c='+encodeURIComponent(r[2]||'');
-    let j;try{j=await call(u)}catch(e){await fetch(u,{mode:'no-cors'});j={ok:true}}if(!j.ok)throw 0;
+    await fetch(u,{mode:'no-cors',cache:'no-store',credentials:'omit'});
     try{localStorage.setItem('rsvp:'+r[0],s)}catch(e){}
     m.textContent=s==='yes'?'اتسجل إنك جاي. نورتنا ✨':'اتسجل اعتذارك. رمضان كريم';if(s==='yes')burst();
   }catch(e){m.innerHTML='النت فيه مشكلة. جرّب تاني، أو <a target="_blank" rel="noopener" href="'+esc(wa(RS,'السلام عليكم، أنا '+r[0]+(s==='yes'?'، بأكد حضوري لعزومة الإفطار':'، مش هقدر أحضر عزومة الإفطار')))+'">ابعت على واتساب</a>'}
