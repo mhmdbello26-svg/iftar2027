@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>كارت تهنئة 2027</title>
-<meta name="claude:search" content="صفحة يختار فيها الموظف شركته واسمه فتطلع له صورة ستوري تهنئة برأس السنة 2027 باسمه واسم الشركة، بتصميم كهربائي: لمبة إديسون منورة ورقم 2027 نيون ودواير كهربا، والاسم جوه شريحة إلكترونية واسم الشركة جوه بطارية مشحونة. يحفظ الصورة وينزلها ستوري. شبه صفحات دعوة الإفطار وصانع الكروت الشخصية.">
+<meta name="claude:search" content="صفحة يختار فيها الموظف شركته واسمه فتطلع له صورة ستوري تهنئة برأس السنة 2027 باسمه واسم الشركة، بتصميم يجمع الكهرباء ورأس السنة: زينة لمبات ملونة وعداد 00:00 وألعاب نارية ورقم 2027 نيون ودواير كهربا، والاسم جوه شريحة إلكترونية واسم الشركة جوه بطارية مشحونة. يحفظ الصورة وينزلها ستوري. شبه صفحات دعوة الإفطار وصانع الكروت الشخصية.">
 <meta name="description" content="اختار شركتك واكتب اسمك، وخد صورة تهنئة 2027 باسمك ونزّلها ستوري">
 <meta property="og:title" content="كل سنة وإنت طيب 2027 – خد كارت التهنئة باسمك">
 <meta property="og:description" content="ARAM · EL-HAMD · DAR · METAL – اختار شركتك واكتب اسمك ونزّل الصورة ستوري">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mhmdbello26-svg.github.io/iftar2027/newyear2027/">
-<meta property="og:image" content="https://mhmdbello26-svg.github.io/iftar2027/newyear2027/og.jpg?v=3">
+<meta property="og:image" content="https://mhmdbello26-svg.github.io/iftar2027/newyear2027/og.jpg?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -116,28 +116,34 @@ function trace(p){
 function bolt(cx,cy,s,c){x.save();x.shadowColor=c;x.shadowBlur=30;x.fillStyle=c;x.beginPath();
   const P=[[.15,-1],[-.55,.12],[-.05,.12],[-.2,1],[.55,-.15],[.05,-.15],[.3,-1]];
   P.forEach((q,i)=>{const px=cx+q[0]*s,py=cy+q[1]*s;i?x.lineTo(px,py):x.moveTo(px,py)});x.closePath();x.fill();x.restore()}
+function bulb(cx,cy,c){glow(cx,cy,38,c,.6);x.fillStyle=`rgb(${c})`;x.beginPath();x.ellipse(cx,cy,11,15,0,0,Math.PI*2);x.fill();x.fillStyle='#5E677E';x.fillRect(cx-6,cy-24,12,10);x.fillStyle='rgba(255,255,255,.85)';x.beginPath();x.arc(cx-4,cy-4,3,0,Math.PI*2);x.fill()}
+function garland(x0,y0,x1,y1,sag,n,off){const mx=(x0+x1)/2,my=Math.max(y0,y1)+sag;x.strokeStyle='rgba(200,210,230,.5)';x.lineWidth=3;x.beginPath();x.moveTo(x0,y0);x.quadraticCurveTo(mx,my,x1,y1);x.stroke();
+  const cols=['255,200,61','255,94,132','63,208,255','140,255,170'];
+  for(let i=1;i<n;i++){const t=i/n,px=(1-t)*(1-t)*x0+2*(1-t)*t*mx+t*t*x1,py=(1-t)*(1-t)*y0+2*(1-t)*t*my+t*t*y1;bulb(px,py+20,cols[(i+off)%4])}}
+function fwork(cx,cy,R,c){x.save();x.shadowColor=c;x.shadowBlur=16;x.strokeStyle=c;x.fillStyle=c;x.lineCap='round';
+  for(let i=0;i<24;i++){const a=i/24*Math.PI*2,r1=R*(i%2?.38:.2),r2=R*(i%2?.78:1);x.lineWidth=i%2?3:5;x.beginPath();x.moveTo(cx+Math.cos(a)*r1,cy+Math.sin(a)*r1);x.lineTo(cx+Math.cos(a)*r2,cy+Math.sin(a)*r2);x.stroke();x.beginPath();x.arc(cx+Math.cos(a)*(r2+12),cy+Math.sin(a)*(r2+12),i%2?3:5,0,Math.PI*2);x.fill()}x.restore()}
 function draw(){
   const c=company(),n=nameEl.value.trim()||'اسمك هنا',cx=W/2;
   seed=5;
-  const bg=x.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#040814');bg.addColorStop(.5,'#081631');bg.addColorStop(1,'#050B1C');
+  const bg=x.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#040814');bg.addColorStop(.55,'#0A1838');bg.addColorStop(1,'#1C1145');
   x.fillStyle=bg;x.fillRect(0,0,W,H);
   // شبكة بلوبرنت
   x.strokeStyle='rgba(63,208,255,.07)';x.lineWidth=1;
   for(let i=0;i<=W;i+=60){x.beginPath();x.moveTo(i,0);x.lineTo(i,H);x.stroke()}
   for(let j=0;j<=H;j+=60){x.beginPath();x.moveTo(0,j);x.lineTo(W,j);x.stroke()}
   // دواير كهربا على الجانبين
-  const L=[[[0,560],[80,560],[130,610],[130,700]],[[0,660],[50,660],[50,900],[100,950],[100,1010]],[[0,1080],[150,1080],[190,1120]],[[0,1230],[70,1230],[120,1280],[120,1420],[60,1480]],[[0,1580],[110,1580],[150,1620],[150,1690]],[[240,0],[240,80],[300,140],[380,140]]];
+  const L=[[[0,1080],[150,1080],[190,1120]],[[0,1230],[70,1230],[120,1280],[120,1420],[60,1480]],[[0,1580],[110,1580],[150,1620],[150,1690]]];
   L.forEach(p=>{trace(p);trace(p.map(q=>[W-q[0],q[1]]))});
-  // لمبة إديسون
-  glow(cx,330,300,'255,190,70',.38);
-  x.strokeStyle='#59627A';x.lineWidth=5;x.beginPath();x.moveTo(cx,0);x.lineTo(cx,190);x.stroke();
-  x.fillStyle='#8C95AB';rbox(cx-32,185,64,58,8);x.fill();
-  x.strokeStyle='#5E677E';x.lineWidth=3;for(let k=0;k<3;k++){x.beginPath();x.moveTo(cx-32,200+k*14);x.lineTo(cx+32,206+k*14);x.stroke()}
-  const gl=x.createRadialGradient(cx,330,10,cx,330,95);gl.addColorStop(0,'rgba(255,250,225,1)');gl.addColorStop(.6,'rgba(255,218,130,.95)');gl.addColorStop(1,'rgba(255,175,60,.85)');
-  x.fillStyle=gl;x.beginPath();x.moveTo(cx-26,243);x.lineTo(cx+26,243);x.lineTo(cx+44,270);x.arc(cx,330,82,-Math.PI/3,Math.PI+Math.PI/3,false);x.lineTo(cx-26,243);x.closePath();x.fill();
-  x.save();x.shadowColor='#FF9A1F';x.shadowBlur=18;x.strokeStyle='#FF8A00';x.lineWidth=4;x.beginPath();x.moveTo(cx-14,262);x.lineTo(cx-14,312);
-  for(let k=0;k<5;k++)x.lineTo(cx-14+k*7+3.5,(k%2?312:298));x.lineTo(cx+14,312);x.lineTo(cx+14,262);x.stroke();x.restore();
-
+  // زينة لمبات رأس السنة
+  garland(-30,30,560,60,130,9,0);garland(520,60,1110,25,150,9,2);
+  // ألعاب نارية كهربائية
+  fwork(135,555,88,'#FFC83D');fwork(950,575,78,'#FF5E84');fwork(105,940,46,'#3FD0FF');fwork(975,945,42,'#8CFFAA');
+  // عداد منتصف الليل
+  x.save();x.shadowColor=CY;x.shadowBlur=20;x.fillStyle='#0A0F22';rbox(cx-175,250,350,135,20);x.fill();x.restore();
+  x.strokeStyle=CY;x.lineWidth=3;rbox(cx-175,250,350,135,20);x.stroke();
+  x.textAlign='center';x.direction='ltr';x.textBaseline='alphabetic';
+  x.font=`700 104px ${KUFI}`;x.fillStyle='rgba(255,94,132,.15)';x.fillText('88:88',cx,355);
+  x.save();x.shadowColor='#FF5E84';x.shadowBlur=24;x.fillStyle='#FF7A96';x.fillText('00:00',cx,355);x.restore();
   x.textAlign='center';x.direction='rtl';x.textBaseline='alphabetic';
   x.save();x.shadowColor='rgba(255,200,61,.6)';x.shadowBlur=20;txt('سنة سعيدة',505,62,YL,600,CAIRO);x.restore();
   // 2027 نيون
@@ -168,6 +174,8 @@ function draw(){
   bolt(cx-bw/2+52,bt+bh/2,30,'#0A1730');
   x.font=`700 ${cs}px ${KUFI}`;x.fillStyle='#0A1730';x.fillText(c.name,cx+24,bt+bh/2+cs*.36);
   x.direction='rtl';
+  const conf=['#FFC83D','#FF5E84','#3FD0FF','#8CFFAA','#FFFFFF'];
+  for(let i=0;i<34;i++){const top=i<16,px=rnd()*W,py=top?400+rnd()*90:1650+rnd()*60;if(top&&px>cx-230&&px<cx+230)continue;if(!top&&px>cx-260&&px<cx+260)continue;x.save();x.translate(px,py);x.rotate(rnd()*Math.PI);x.fillStyle=conf[i%5];x.fillRect(-9,-4,18,8);x.restore()}
   // نبضة كهربا تحت
   x.save();x.shadowColor=CY;x.shadowBlur=16;x.strokeStyle=CY;x.lineWidth=5;x.lineJoin='round';x.beginPath();x.moveTo(0,1790);
   const pts=[[330,1790],[380,1790],[410,1740],[450,1850],[490,1700],[540,1880],[590,1720],[630,1830],[670,1790],[720,1790],[W,1790]];
