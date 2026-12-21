@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كارت تهنئة 2027</title>
+<meta name="claude:search" content="صفحة يختار فيها الموظف شركته واسمه فتطلع له صورة ستوري تهنئة برأس السنة 2027 باسمه واسم الشركة، بخلفية ليلية فيها ألعاب نارية ونجوم. يحفظ الصورة وينزلها ستوري. شبه صفحات دعوة الإفطار وصانع الكروت الشخصية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Reem+Kufi:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F4EFE6,#0E1630);--ink:light-dark(#14203F,#F3EBDD);--soft:light-dark(#545C70,#B9BFD0);--gold:light-dark(#8A6420,#E2B65E);--card:light-dark(#FFFFFF,#18234A);--line:light-dark(#DDD3C0,#2C3A66)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Cairo',system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{max-width:1060px;margin:0 auto;padding:28px 18px 48px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px;align-items:start}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);gap:22px}}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:0 0 10px;font-weight:800}
+h1 span{color:var(--gold)}
+.lead{color:var(--soft);margin:0 0 24px;font-size:17px}
+label.big{display:block;font-weight:800;margin:22px 0 8px}
+input[type=text]{width:100%;font:inherit;font-size:20px;padding:12px 16px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:52px}
+input[type=text]:focus{outline:none;border-color:var(--gold)}
+fieldset{border:0;padding:0;margin:0}
+legend{font-weight:800;margin-bottom:8px;padding:0}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opts label{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 10px;border-radius:14px;border:2px solid var(--line);background:var(--card);cursor:pointer;min-height:56px;font-weight:800;font-size:18px}
+.opts input{accent-color:#B8862F;width:18px;height:18px}
+.opts label:has(input:checked){border-color:var(--gold);color:var(--gold)}
+.opts label:has(input:focus-visible){outline:3px solid var(--gold);outline-offset:2px}
+button{font:inherit;font-weight:800;font-size:18px;margin-top:24px;width:100%;min-height:54px;border:0;border-radius:14px;background:#14203F;color:#FBF7EF;cursor:pointer}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) button{background:#E2B65E;color:#0E1630}}
+:root[data-theme=dark] button{background:#E2B65E;color:#0E1630}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.hint{margin:12px 0 0;color:var(--soft);font-size:15px}
+.msg{margin:10px 0 0;font-size:15px;color:var(--gold);min-height:1.6em}
+.preview img{display:block;height:min(72vh,760px);max-width:100%;aspect-ratio:1080/1920;object-fit:contain;margin:0 auto;border-radius:18px;box-shadow:0 12px 34px rgba(0,0,0,.25);background:#0E1630}
+.preview p{text-align:center;color:var(--soft);font-size:14px;margin:10px 0 0}
+</style>
+<main>
+<section>
+<h1>كل سنة وإنت طيب <span>2027</span></h1>
+<p class="lead">اختار شركتك وابدأ اكتب اسمك واختاره من القايمة، وخد صورة التهنئة باسمك ونزّلها ستوري.</p>
+<fieldset>
+<legend>شركتك</legend>
+<div class="opts" id="cos"></div>
+</fieldset>
+<label class="big" for="name">اسمك</label>
+<input type="text" id="name" maxlength="40" placeholder="اكتب اسمك هنا" autocomplete="off" list="names">
+<datalist id="names"></datalist>
+<button type="button" id="save">حمّل الصورة</button>
+<p class="msg" id="msg" role="status"></p>
+<p class="hint">لو الزرار ما اشتغلش: اضغط ضغطة طويلة على الصورة، واختار "حفظ الصورة"، وبعدين نزّلها ستوري.</p>
+</section>
+<section class="preview">
+<img id="card" alt="صورة ستوري تهنئة 2027 باسمك">
+<p>الصورة بتتغير وإنت بتكتب اسمك</p>
+</section>
+</main>
+
+<script>
+{
+// أسماء الشركات وأسماء الموظفين من شيت الـ HR
+const COMPANIES=[
+  {id:'aram',name:'ARAM',names:["محمد حنفي ربيع إبراهيم", "فاطمة عطاا الله السيد زهران", "تامر احمد عطية احمد", "احمد السيد احمد بنداري", "حسام الدين مصطفي صادق", "فاطمة خالد محمد فهمي", "محمود السيد عليوة إبراهيم عسكر", "ناصر عز الدين محمد حسن", "محمد مختار رسلان سعيد", "جمال صبحي سالم مصطفي", "محمد إبراهيم محمد عبدالشافي", "احمد عز الدين محمد حسن", "حسن محمد حسين محمد رسلان", "حاتم أنور عبدالعزيز الشامي", "رجب عبدالوهاب راجح سالم", "يوسف شعبان معوض عبدالعظيم", "محمد حمدان عمر محمد الناجح", "احمد حمدالله علي محمد", "محمد مرعي عبدالله عبدالمقصود نصر", "خالد سيد مصطفي", "فارس ايمن محمد حسانين", "خالد فارس", "عماد شعبان معوض عبدالعظيم", "يوسف محمد صابر سيد", "عبدالرحمن علي فوزي السيد", "حسن عبدالرازق حسن عبدالرازق", "احمد ايمن محمد عبدالغني", "طارق زياد مصطفي محمد ابراهيم", "ايمن عبدالفتاح احمد عبدالفتاح", "عبدالله ربيع فتحي زكي", "محمد علي محمود موسي الخولي", "زياد علي عبدالخالق علي", "يوسف محمد", "احمد محمد عطية عبدالمقصود", "محمد كمال حسني ياسين", "احمد محسن رضوان محمد", "هشام ناصر خليفة عوض", "مصطفي احمد عزيز عبدالرازق", "ابراهيم محسب ابراهيم محمد", "فارس حسين معوض عبدالعظيم", "ايهاب عربي محمد محمد", "محمد مجدي عبدالوهاب احمد شهاب"]},
+  {id:'hamd',name:'EL-HAMD',names:["محمد جمال السيد محمود", "محمد عبدربه فرج", "محمود محمد فاروق", "احمد محمد رشاد امين احمد عرابي", "ياسر متولي متولي محمود", "علي احمد علي محمد", "مصطفي الشرقاوي محمد اسماعيل", "اسراء عبدالحميد معوض", "منصور جلال احمد عيد", "خالد احمد عيد احمد جمعة", "عبدالله عبدالحميد معوض", "محمد فايق حسنين عثمان", "احمد محمد نجيب احمد ابو رحاب", "عمرو عبدالفتاح السيد متولي", "اسماء خالد حسن الدمرداش", "عليه عبدالحميد معوض", "خالد رضا محمود محمد محمد السيد", "ساره محمد حسن عبدالغني محمد", "عبدالله ماهر عبدالمطلب رجب", "مصطفي خالد عبدالفتاح درويش", "أبو الحسن إسماعيل خليفة", "عماد محمود مرسي حسين", "اسلام محمد عيد عواد", "احمد محمد محمود احمد", "سيد عبدالله متولي شيبة", "مصطفي سعد ابراهيم صوان", "ابراهيم رباح بركات رزق بركات", "يوسف محمد ابراهيم مصطفي", "حمدي عماد السيد عودة", "احمد حمدي ابراهيم سالم خلف", "عبدالحمن محمد السيد محمود", "هشام نادر هشام محمد الديب", "سعد مصطفي سعد ابراهيم"]},
+  {id:'dar',name:'DAR',names:["احمد صبري محمد", "سارة شريف فااروق محمد", "محمد عراقي عبدالله عراقي", "احمد صلاح علي السيد جبر", "يوسف شعبان عبدالمنعم مازن", "فكري فولي محمد احمد", "سامي عبدالله رجب مرسال", "يسري احمد محمد السيد", "محمود العريان عبدالله", "علاء ورداني محمد محمد", "عبدالله حسين فتحي احمد", "محمد فوزي محمد حسن", "حسام جمعه علي حسن العجوز", "محمد عبدالمنعم محي الدين علي", "محمد جميل عبدالغفار منصور ابو الخير", "احمد امير شيبل شريف", "عمر رمضان حامد حسن", "معتز سيد", "احمد ماهر احمد", "طارق عادل محمد عبدالجيد", "عمرو محمد محمد كامل جادالله", "السيد عبدالقادر ابراهيم", "امجد نمر وديع مهني سعيد", "يوسف حنفي ربيع ابراهيم", "عمار ياسر متولي", "احمد محمد طلبة عبدالمنعم", "محمد محسن مسعد محمد الجلف", "احمد هاني سعيد محمد علي الشيخ علي"]},
+  {id:'metal',name:'METAL',names:["عمرو حسن محمد", "معوض علي عبد العزيز", "منة اللة محسن احمد", "حبيبة سامح احمد", "اية حمدي امين", "حسام عبد العال احمد", "عبد الرحمن محمد عبد النبي", "معاذ مصطفي عبدو", "خالد محمد محمد", "عفيفي رفعت عفيفي", "مريم مصطفي عبدة اسماعيل", "محمد معتمد محمد علي", "صلاح احمد عبدالعال حسن", "علي محمد علي عبدالعزيز", "احمد عادل محمد عبدالجواد", "مصطفي كامل علي حافظ", "احمد دسوقي محمد محمود", "عبدالله اشرف عبدالراضي همام", "محمد احمد حسين عسران", "ميادة محمد سيد بهنسي", "سكر ابراهيم محمود علي شكر"]}
+];
+const SENT=['شكرًا على كل يوم تعب في 2026','ومستنيين منك الأحلى في 2027'];
+
+const W=1080,H=1920;
+const cv=document.createElement('canvas');cv.width=W;cv.height=H;
+const x=cv.getContext('2d');
+const nameEl=document.getElementById('name'),img=document.getElementById('card'),msg=document.getElementById('msg'),cos=document.getElementById('cos'),dlist=document.getElementById('names');
+const CAIRO="'Cairo', sans-serif",KUFI="'Reem Kufi', 'Cairo', sans-serif";
+const GOLD='#E2B65E',WHITE='#FBF7EF',PINK='#EE7A9C',TEAL='#5CC8CF';
+
+cos.innerHTML=COMPANIES.map((c,i)=>`<label><input type="radio" name="co" id="co-${c.id}" value="${c.id}"${i===0?' checked':''}> ${c.name}</label>`).join('');
+function company(){const v=document.querySelector('input[name=co]:checked').value;return COMPANIES.find(c=>c.id===v)}
+function fillNames(){const c=company();dlist.innerHTML='';c.names.forEach(n=>{const o=document.createElement('option');o.value=n;dlist.appendChild(o)})}
+
+let seed=7;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+function fit(t,max,size,weight,fam){let s=size;while(s>36){x.font=`${weight} ${s}px ${fam}`;if(x.measureText(t).width<=max)break;s-=4}return s}
+function txt(t,y,size,color,weight,fam){x.font=`${weight} ${size}px ${fam}`;x.fillStyle=color;x.fillText(t,W/2,y);return x.measureText(t).width}
+function spark(cx,cy,r,c){x.fillStyle=c;x.beginPath();x.moveTo(cx,cy-r);x.lineTo(cx+r*.24,cy-r*.24);x.lineTo(cx+r,cy);x.lineTo(cx+r*.24,cy+r*.24);x.lineTo(cx,cy+r);x.lineTo(cx-r*.24,cy+r*.24);x.lineTo(cx-r,cy);x.lineTo(cx-r*.24,cy-r*.24);x.closePath();x.fill()}
+function heart(cx,cy,s,c){x.fillStyle=c;x.beginPath();x.moveTo(cx,cy+s*.4);x.bezierCurveTo(cx-s*.95,cy-s*.15,cx-s*.5,cy-s*.85,cx,cy-s*.35);x.bezierCurveTo(cx+s*.5,cy-s*.85,cx+s*.95,cy-s*.15,cx,cy+s*.4);x.fill()}
+function firework(cx,cy,r,c){
+  x.strokeStyle=c;x.fillStyle=c;x.lineCap='round';
+  for(let i=0;i<28;i++){const a=i/28*Math.PI*2,r1=r*(i%2?.38:.22),r2=r*(i%2?.82:1);
+    x.lineWidth=i%2?4:6;x.beginPath();x.moveTo(cx+Math.cos(a)*r1,cy+Math.sin(a)*r1);x.lineTo(cx+Math.cos(a)*r2,cy+Math.sin(a)*r2);x.stroke();
+    x.beginPath();x.arc(cx+Math.cos(a)*(r2+14),cy+Math.sin(a)*(r2+14),i%2?4:6,0,Math.PI*2);x.fill()}
+  x.beginPath();x.arc(cx,cy,8,0,Math.PI*2);x.fill();
+}
+function trail(x0,y0,x1,y1,c){const g=x.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(1,c);x.strokeStyle=g;x.lineWidth=4;x.beginPath();x.moveTo(x0,y0);x.lineTo(x1,y1);x.stroke()}
+
+function draw(){
+  const c=company(),n=nameEl.value.trim()||'اسمك هنا';
+  const bg=x.createRadialGradient(W/2,760,100,W/2,900,1300);bg.addColorStop(0,'#22336A');bg.addColorStop(1,'#0B1228');
+  x.fillStyle=bg;x.fillRect(0,0,W,H);
+  seed=7;
+  for(let i=0;i<90;i++){x.globalAlpha=.35+rnd()*.6;x.fillStyle=WHITE;x.beginPath();x.arc(rnd()*W,rnd()*H,rnd()*2.6+.6,0,Math.PI*2);x.fill()}
+  x.globalAlpha=1;
+  trail(300,700,250,420,GOLD);trail(800,620,850,300,PINK);
+  firework(250,330,150,GOLD);firework(850,240,120,PINK);firework(900,1700,110,TEAL);firework(170,1760,95,GOLD);
+  x.globalAlpha=.55;firework(560,150,60,TEAL);x.globalAlpha=1;
+  const conf=[GOLD,PINK,TEAL,WHITE];
+  for(let i=0;i<46;i++){const px=rnd()*W,py=1540+rnd()*340;x.save();x.translate(px,py);x.rotate(rnd()*Math.PI);x.fillStyle=conf[i%4];x.fillRect(-9,-4,18,8);x.restore()}
+  [[110,620,18],[970,560,22],[120,1290,16],[980,1220,20]].forEach(p=>spark(p[0],p[1],p[2],GOLD));
+
+  x.textAlign='center';x.direction='rtl';x.textBaseline='alphabetic';
+  txt('سنة سعيدة',520,66,GOLD,600,CAIRO);
+  x.shadowColor='rgba(226,182,94,.45)';x.shadowBlur=40;
+  txt('2027',860,350,GOLD,700,KUFI);
+  x.shadowBlur=0;
+  const s=fit(n,900,112,800,CAIRO);txt(n,1085,s,WHITE,800,CAIRO);
+  x.fillStyle=GOLD;x.fillRect(W/2-190,1150,130,4);x.fillRect(W/2+60,1150,130,4);spark(W/2,1152,20,GOLD);
+  const w1=txt(SENT[0],1265,58,WHITE,600,CAIRO);
+  heart(W/2-w1/2-48,1246,46,'#E8506F');
+  const w2=txt(SENT[1],1350,58,WHITE,600,CAIRO);
+  spark(W/2-w2/2-44,1330,24,GOLD);
+  x.direction='ltr';
+  const cs=fit(c.name,820,110,700,KUFI);
+  x.fillStyle=GOLD;x.fillRect(W/2-60,1440,120,4);
+  txt(c.name,1570,cs,GOLD,700,KUFI);
+  x.direction='rtl';
+  img.src=cv.toDataURL('image/png');
+}
+
+let tm;
+nameEl.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(draw,150)});
+cos.addEventListener('change',()=>{fillNames();draw()});
+
+let dl=null;
+document.getElementById('save').addEventListener('click',async()=>{
+  msg.textContent='';
+  if(!nameEl.value.trim()){msg.textContent='اكتب اسمك الأول علشان يطلع على الصورة.';nameEl.focus();return}
+  draw();
+  if(!dl){
+    try{const a=document.createElement('a');a.href=cv.toDataURL('image/png');a.download='تهنئة-2027.png';document.body.appendChild(a);a.click();a.remove()}catch(e){}
+    msg.textContent='لو الصورة ما اتحفظتش: اضغط ضغطة طويلة عليها واختار "حفظ الصورة".';return}
+  try{
+    const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
+    await dl.save({filename:'تهنئة-2027.png',data:blob});
+    msg.textContent='تمام! الصورة اتحفظت، نزّلها ستوري.';
+  }catch(e){msg.textContent='الحفظ ما تمّش. اضغط ضغطة طويلة على الصورة واختار "حفظ الصورة".'}
+});
+
+fillNames();draw();
+Promise.all([document.fonts.load("800 60px 'Cairo'"),document.fonts.load("600 60px 'Cairo'"),document.fonts.load("700 60px 'Reem Kufi'")]).then(draw,draw);
+document.fonts.ready.then(draw);
+(async()=>{try{if(window.claude?.use)dl=await window.claude.use('downloads')}catch(e){}})();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
