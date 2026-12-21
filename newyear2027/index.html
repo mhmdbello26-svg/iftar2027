@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>كارت تهنئة 2027</title>
-<meta name="claude:search" content="صفحة يختار فيها الموظف شركته واسمه فتطلع له صورة ستوري تهنئة برأس السنة 2027 باسمه واسم الشركة، بخلفية ليلية بنفسجي فيها ساعة منتصف الليل ورقم 2027 دهبي وزينة وكونفيتي. يحفظ الصورة وينزلها ستوري. شبه صفحات دعوة الإفطار وصانع الكروت الشخصية.">
+<meta name="claude:search" content="صفحة يختار فيها الموظف شركته واسمه فتطلع له صورة ستوري تهنئة برأس السنة 2027 باسمه واسم الشركة، بتصميم كهربائي: لمبة إديسون منورة ورقم 2027 نيون ودواير كهربا، والاسم جوه شريحة إلكترونية واسم الشركة جوه بطارية مشحونة. يحفظ الصورة وينزلها ستوري. شبه صفحات دعوة الإفطار وصانع الكروت الشخصية.">
 <meta name="description" content="اختار شركتك واكتب اسمك، وخد صورة تهنئة 2027 باسمك ونزّلها ستوري">
 <meta property="og:title" content="كل سنة وإنت طيب 2027 – خد كارت التهنئة باسمك">
 <meta property="og:description" content="ARAM · EL-HAMD · DAR · METAL – اختار شركتك واكتب اسمك ونزّل الصورة ستوري">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mhmdbello26-svg.github.io/iftar2027/newyear2027/">
-<meta property="og:image" content="https://mhmdbello26-svg.github.io/iftar2027/newyear2027/og.jpg?v=2">
+<meta property="og:image" content="https://mhmdbello26-svg.github.io/iftar2027/newyear2027/og.jpg?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -47,7 +47,7 @@ button{font:inherit;font-weight:800;font-size:18px;margin-top:24px;width:100%;mi
 button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .hint{margin:12px 0 0;color:var(--soft);font-size:15px}
 .msg{margin:10px 0 0;font-size:15px;color:var(--gold);min-height:1.6em}
-.preview img{display:block;height:min(72vh,760px);max-width:100%;aspect-ratio:1080/1920;object-fit:contain;margin:0 auto;border-radius:18px;box-shadow:0 12px 34px rgba(0,0,0,.25);background:#1A1350}
+.preview img{display:block;height:min(72vh,760px);max-width:100%;aspect-ratio:1080/1920;object-fit:contain;margin:0 auto;border-radius:18px;box-shadow:0 12px 34px rgba(0,0,0,.25);background:#081631}
 .preview p{text-align:center;color:var(--soft);font-size:14px;margin:10px 0 0}
 </style>
 <main>
@@ -106,66 +106,74 @@ function firework(cx,cy,r,c){
   x.beginPath();x.arc(cx,cy,8,0,Math.PI*2);x.fill();
 }
 function rbox(a,b,w,h,r){x.beginPath();if(x.roundRect)x.roundRect(a,b,w,h,r);else x.rect(a,b,w,h)}
-function bokeh(cx,cy,r,rgb,al){const g=x.createRadialGradient(cx,cy,0,cx,cy,r);g.addColorStop(0,`rgba(${rgb},${al})`);g.addColorStop(.6,`rgba(${rgb},${al*.5})`);g.addColorStop(1,`rgba(${rgb},0)`);x.fillStyle=g;x.beginPath();x.arc(cx,cy,r,0,Math.PI*2);x.fill()}
-function bulb(cx,cy,c){bokeh(cx,cy,34,c,.55);x.fillStyle=`rgb(${c})`;x.beginPath();x.arc(cx,cy,9,0,Math.PI*2);x.fill();x.fillStyle='rgba(255,255,255,.8)';x.beginPath();x.arc(cx-3,cy-3,3,0,Math.PI*2);x.fill()}
-function garland(x0,y0,x1,y1,sag,n,off){
-  const mx=(x0+x1)/2,my=Math.max(y0,y1)+sag;
-  x.strokeStyle='rgba(255,236,200,.45)';x.lineWidth=3;x.beginPath();x.moveTo(x0,y0);x.quadraticCurveTo(mx,my,x1,y1);x.stroke();
-  const cols=['255,200,90','255,120,160','110,220,230','255,240,200'];
-  for(let i=1;i<n;i++){const t=i/n,px=(1-t)*(1-t)*x0+2*(1-t)*t*mx+t*t*x1,py=(1-t)*(1-t)*y0+2*(1-t)*t*my+t*t*y1;bulb(px,py+14,cols[(i+off)%4])}
+function glow(cx,cy,r,rgb,al){const g=x.createRadialGradient(cx,cy,0,cx,cy,r);g.addColorStop(0,`rgba(${rgb},${al})`);g.addColorStop(1,`rgba(${rgb},0)`);x.fillStyle=g;x.beginPath();x.arc(cx,cy,r,0,Math.PI*2);x.fill()}
+const CY='#3FD0FF',YL='#FFC83D';
+function trace(p){
+  x.save();x.shadowColor=CY;x.shadowBlur=14;x.strokeStyle='rgba(63,208,255,.6)';x.lineWidth=4;x.lineJoin='round';x.lineCap='round';
+  x.beginPath();x.moveTo(p[0][0],p[0][1]);for(let i=1;i<p.length;i++)x.lineTo(p[i][0],p[i][1]);x.stroke();
+  const e=p[p.length-1];x.fillStyle='#071022';x.lineWidth=4;x.strokeStyle=CY;x.beginPath();x.arc(e[0],e[1],10,0,Math.PI*2);x.fill();x.stroke();x.restore();
 }
+function bolt(cx,cy,s,c){x.save();x.shadowColor=c;x.shadowBlur=30;x.fillStyle=c;x.beginPath();
+  const P=[[.15,-1],[-.55,.12],[-.05,.12],[-.2,1],[.55,-.15],[.05,-.15],[.3,-1]];
+  P.forEach((q,i)=>{const px=cx+q[0]*s,py=cy+q[1]*s;i?x.lineTo(px,py):x.moveTo(px,py)});x.closePath();x.fill();x.restore()}
 function draw(){
-  const c=company(),n=nameEl.value.trim()||'اسمك هنا';
-  seed=11;
-  const bg=x.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#070B24');bg.addColorStop(.5,'#1A1350');bg.addColorStop(1,'#3B1650');
+  const c=company(),n=nameEl.value.trim()||'اسمك هنا',cx=W/2;
+  seed=5;
+  const bg=x.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#040814');bg.addColorStop(.5,'#081631');bg.addColorStop(1,'#050B1C');
   x.fillStyle=bg;x.fillRect(0,0,W,H);
-  const bk=['255,200,90','255,120,160','140,120,255','110,220,230'];
-  for(let i=0;i<26;i++)bokeh(rnd()*W,rnd()*H,30+rnd()*90,bk[i%4],.06+rnd()*.12);
-  for(let i=0;i<70;i++){x.globalAlpha=.3+rnd()*.6;x.fillStyle='#fff';x.beginPath();x.arc(rnd()*W,rnd()*H,rnd()*2.2+.5,0,Math.PI*2);x.fill()}
-  x.globalAlpha=1;
-  garland(-40,40,560,70,150,9,0);garland(520,70,1120,30,170,9,2);
-
-  // ساعة منتصف الليل
-  const cx=W/2,cy=770,R=330;
-  bokeh(cx,cy,R+140,'255,200,90',.16);
-  x.strokeStyle='rgba(240,200,120,.55)';x.lineWidth=4;x.beginPath();x.arc(cx,cy,R,0,Math.PI*2);x.stroke();
-  x.strokeStyle='rgba(240,200,120,.25)';x.lineWidth=2;x.beginPath();x.arc(cx,cy,R-26,0,Math.PI*2);x.stroke();
-  for(let i=0;i<60;i++){const a=i/60*Math.PI*2,big=i%5===0,r1=R-(big?44:30),r2=R-14;x.strokeStyle=big?'rgba(247,227,161,.85)':'rgba(247,227,161,.35)';x.lineWidth=big?6:2;x.lineCap='round';x.beginPath();x.moveTo(cx+Math.sin(a)*r1,cy-Math.cos(a)*r1);x.lineTo(cx+Math.sin(a)*r2,cy-Math.cos(a)*r2);x.stroke()}
-  x.strokeStyle='rgba(247,227,161,.35)';x.lineWidth=10;x.beginPath();x.moveTo(cx,cy+40);x.lineTo(cx,cy-R+70);x.stroke();
+  // شبكة بلوبرنت
+  x.strokeStyle='rgba(63,208,255,.07)';x.lineWidth=1;
+  for(let i=0;i<=W;i+=60){x.beginPath();x.moveTo(i,0);x.lineTo(i,H);x.stroke()}
+  for(let j=0;j<=H;j+=60){x.beginPath();x.moveTo(0,j);x.lineTo(W,j);x.stroke()}
+  // دواير كهربا على الجانبين
+  const L=[[[0,560],[80,560],[130,610],[130,700]],[[0,660],[50,660],[50,900],[100,950],[100,1010]],[[0,1080],[150,1080],[190,1120]],[[0,1230],[70,1230],[120,1280],[120,1420],[60,1480]],[[0,1580],[110,1580],[150,1620],[150,1690]],[[240,0],[240,80],[300,140],[380,140]]];
+  L.forEach(p=>{trace(p);trace(p.map(q=>[W-q[0],q[1]]))});
+  // لمبة إديسون
+  glow(cx,330,300,'255,190,70',.38);
+  x.strokeStyle='#59627A';x.lineWidth=5;x.beginPath();x.moveTo(cx,0);x.lineTo(cx,190);x.stroke();
+  x.fillStyle='#8C95AB';rbox(cx-32,185,64,58,8);x.fill();
+  x.strokeStyle='#5E677E';x.lineWidth=3;for(let k=0;k<3;k++){x.beginPath();x.moveTo(cx-32,200+k*14);x.lineTo(cx+32,206+k*14);x.stroke()}
+  const gl=x.createRadialGradient(cx,330,10,cx,330,95);gl.addColorStop(0,'rgba(255,250,225,1)');gl.addColorStop(.6,'rgba(255,218,130,.95)');gl.addColorStop(1,'rgba(255,175,60,.85)');
+  x.fillStyle=gl;x.beginPath();x.moveTo(cx-26,243);x.lineTo(cx+26,243);x.lineTo(cx+44,270);x.arc(cx,330,82,-Math.PI/3,Math.PI+Math.PI/3,false);x.lineTo(cx-26,243);x.closePath();x.fill();
+  x.save();x.shadowColor='#FF9A1F';x.shadowBlur=18;x.strokeStyle='#FF8A00';x.lineWidth=4;x.beginPath();x.moveTo(cx-14,262);x.lineTo(cx-14,312);
+  for(let k=0;k<5;k++)x.lineTo(cx-14+k*7+3.5,(k%2?312:298));x.lineTo(cx+14,312);x.lineTo(cx+14,262);x.stroke();x.restore();
 
   x.textAlign='center';x.direction='rtl';x.textBaseline='alphabetic';
-  // سنة سعيدة
-  const ws=txt('سنة سعيدة',370,62,'#F7E3A1',600,CAIRO);
-  x.fillStyle='rgba(247,227,161,.7)';x.fillRect(cx+ws/2+24,348,90,3);x.fillRect(cx-ws/2-114,348,90,3);
-  // 2027 دهبي
-  x.font=`700 320px ${KUFI}`;
-  const gg=x.createLinearGradient(0,690,0,900);gg.addColorStop(0,'#FFF1C1');gg.addColorStop(.45,'#E8B85A');gg.addColorStop(1,'#A8742A');
-  x.shadowColor='rgba(255,190,80,.6)';x.shadowBlur=50;x.fillStyle=gg;x.fillText('2027',cx,895);x.shadowBlur=0;
-
-  // الاسم في كبسولة
-  const s=fit(n,820,96,800,CAIRO);x.font=`800 ${s}px ${CAIRO}`;const nw=x.measureText(n).width;
-  const pw=Math.min(nw+130,1000);
-  x.fillStyle='rgba(255,255,255,.08)';rbox(cx-pw/2,1110,pw,150,75);x.fill();
-  x.strokeStyle='rgba(247,227,161,.7)';x.lineWidth=3;x.stroke();
-  txt(n,1218,s,'#FFFFFF',800,CAIRO);
-
+  x.save();x.shadowColor='rgba(255,200,61,.6)';x.shadowBlur=20;txt('سنة سعيدة',505,62,YL,600,CAIRO);x.restore();
+  // 2027 نيون
+  x.font=`700 300px ${KUFI}`;x.lineJoin='round';
+  x.save();x.shadowColor=CY;x.shadowBlur=45;x.strokeStyle=CY;x.lineWidth=16;x.strokeText('2027',cx,870);x.restore();
+  x.fillStyle='#071530';x.fillText('2027',cx,870);
+  x.save();x.shadowColor='#BFF1FF';x.shadowBlur=12;x.strokeStyle='#D9F7FF';x.lineWidth=5;x.strokeText('2027',cx,870);x.restore();
+  bolt(185,760,58,YL);bolt(W-185,760,58,YL);
+  // الاسم جوه شريحة
+  const s=fit(n,780,90,800,CAIRO);x.font=`800 ${s}px ${CAIRO}`;const nw=x.measureText(n).width;
+  const pw=Math.min(Math.max(nw+140,520),960),top=1035,ph=150;
+  x.fillStyle='#9AA6BD';for(let px=cx-pw/2+40;px<=cx+pw/2-40;px+=48){x.fillRect(px-7,top-22,14,22);x.fillRect(px-7,top+ph,14,22)}
+  x.save();x.shadowColor=CY;x.shadowBlur=24;x.fillStyle='#0E1B36';rbox(cx-pw/2,top,pw,ph,16);x.fill();x.restore();
+  x.strokeStyle=CY;x.lineWidth=3;rbox(cx-pw/2,top,pw,ph,16);x.stroke();
+  x.fillStyle='rgba(63,208,255,.7)';x.beginPath();x.arc(cx+pw/2-26,top+26,7,0,Math.PI*2);x.fill();
+  txt(n,top+ph/2+s*.36,s,'#FFFFFF',800,CAIRO);
   // الجملة
-  const w1=txt(SENT[0],1360,56,'#FFFFFF',600,CAIRO);heart(cx-w1/2-46,1342,44,'#FF5E84');
-  const w2=txt(SENT[1],1445,56,'#FFFFFF',600,CAIRO);spark(cx-w2/2-42,1425,24,'#F7E3A1');
-
-  // اسم الشركة على شارة دهبي
+  const w1=txt(SENT[0],1330,56,'#FFFFFF',600,CAIRO);heart(cx-w1/2-46,1312,44,'#FF5E84');
+  const w2=txt(SENT[1],1415,56,'#FFFFFF',600,CAIRO);spark(cx-w2/2-42,1395,24,YL);
+  // اسم الشركة جوه بطارية مشحونة
   x.direction='ltr';
-  const cs=fit(c.name,700,76,700,KUFI);x.font=`700 ${cs}px ${KUFI}`;const cw=x.measureText(c.name).width;
-  const bw=cw+120;const gb=x.createLinearGradient(cx-bw/2,0,cx+bw/2,0);gb.addColorStop(0,'#C9963F');gb.addColorStop(.5,'#F7E3A1');gb.addColorStop(1,'#C9963F');
-  x.shadowColor='rgba(255,190,80,.45)';x.shadowBlur=30;x.fillStyle=gb;rbox(cx-bw/2,1530,bw,120,60);x.fill();x.shadowBlur=0;
-  txt(c.name,1615,cs,'#1A1350',700,KUFI);
+  const cs=fit(c.name,620,74,700,KUFI);x.font=`700 ${cs}px ${KUFI}`;const cw=x.measureText(c.name).width;
+  const bw=Math.max(cw+170,380),bt=1505,bh=130;
+  x.save();x.shadowColor='rgba(255,200,61,.55)';x.shadowBlur=30;
+  x.strokeStyle='#FFFFFF';x.lineWidth=7;rbox(cx-bw/2,bt,bw,bh,24);x.stroke();
+  x.fillStyle='#FFFFFF';rbox(cx+bw/2+4,bt+38,22,54,6);x.fill();
+  const fb=x.createLinearGradient(0,bt,0,bt+bh);fb.addColorStop(0,'#FFE07A');fb.addColorStop(1,'#FFAE12');x.fillStyle=fb;rbox(cx-bw/2+14,bt+14,bw-28,bh-28,14);x.fill();x.restore();
+  bolt(cx-bw/2+52,bt+bh/2,30,'#0A1730');
+  x.font=`700 ${cs}px ${KUFI}`;x.fillStyle='#0A1730';x.fillText(c.name,cx+24,bt+bh/2+cs*.36);
   x.direction='rtl';
-
-  // كونفيتي
-  const conf=['#F7E3A1','#FF7EA1','#7FE0E8','#B9A6FF','#FFFFFF'];
-  for(let i=0;i<70;i++){const top=i<26,px=rnd()*W,py=top?160+rnd()*120:1700+rnd()*200;if(!top&&px>cx-260&&px<cx+260&&py<1730)continue;x.save();x.translate(px,py);x.rotate(rnd()*Math.PI);x.fillStyle=conf[i%5];if(i%3)x.fillRect(-10,-4,20,8);else{x.beginPath();x.arc(0,0,6,0,Math.PI*2);x.fill()}x.restore()}
-  [[110,560,20],[975,520,26],[95,1110,16],[985,1050,18]].forEach(p=>spark(p[0],p[1],p[2],'#F7E3A1'));
-
+  // نبضة كهربا تحت
+  x.save();x.shadowColor=CY;x.shadowBlur=16;x.strokeStyle=CY;x.lineWidth=5;x.lineJoin='round';x.beginPath();x.moveTo(0,1790);
+  const pts=[[330,1790],[380,1790],[410,1740],[450,1850],[490,1700],[540,1880],[590,1720],[630,1830],[670,1790],[720,1790],[W,1790]];
+  pts.forEach(q=>x.lineTo(q[0],q[1]));x.stroke();x.restore();
+  for(let i=0;i<18;i++){const px=rnd()*W,py=1690+rnd()*200;if(px>300&&px<760)continue;x.globalAlpha=.5+rnd()*.5;spark(px,py,6+rnd()*8,i%2?CY:YL)}
+  x.globalAlpha=1;
   img.src=cv.toDataURL('image/png');
 }
 
